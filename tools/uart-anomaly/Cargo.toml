@@ -1,0 +1,8 @@
+[package]
+name = "uart-anomaly"
+version = "0.1.0"
+edition = "2021"
+
+# The ONLY Rust component in hil-ci-farm, deliberately std-only:
+# no crates to audit, builds anywhere in seconds.
+[dependencies]

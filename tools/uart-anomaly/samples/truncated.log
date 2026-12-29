@@ -1,0 +1,5 @@
+[BOOT] stage=spl t_ms=0
+[BOOT] stage=opensbi t_ms=12
+[LOG] seq=1 t_ms=100 temp=36.5
+[LOG] seq=2 t_ms=200 temp=36.6
+[LOG] seq=4 t_ms=400 temp=36.5

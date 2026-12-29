@@ -1,0 +1,22 @@
+# 故障注入設計（三案，做法與邊界）
+
+每案必留 manifest（檔案/offset/位元組/seed/虛擬時間點），可重現才算數。
+
+## 1. 模擬斷電 power-cut
+- 主閘門：虛擬時間點定點 reset（hook 或 RunFor 到指定點 → reset，
+  不重跑載入 macro，flash 保留）。確定性高，可進 bisect。
+- Soak：kill -9 + flash backing file 重啟，N 次隨機延遲，只做統計、
+  不當 pass/fail 閘門（存活由 host 檔案 flush 決定，不是裝置物理）。
+- 映像層：寫入一半截斷 host 端映像檔再啟動，驗 CRC/rollback。
+
+## 2. 映像損壞 corrupt-image（只對 per-run 副本操作）
+截斷（raw image 限定）/ header 破壞 / seeded bit-flip / CRC trailer 清零。
+預期結果是「被偵測 + 安全退回舊版」，不是照常開機。
+注意：QEMU pflash 映像必須正好 32MiB，截斷案不適用於 pflash。
+
+## 3. 感測器凍結 sensor-freeze（三種，測不同 code path）
+值凍結（stale-data 偵測）/ hook 凍結（執行中途凍結的偵測時延）/
+感測器死亡（I2C timeout 路徑）。BME280 用 Renode 內建模型
+（`I2C.BME280`，P1 已由原始碼查證；P3 開工第一天實跑驗證）。
+
+誠實邊界全文：`docs/honest-gaps.md`。
