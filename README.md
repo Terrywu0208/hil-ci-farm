@@ -4,66 +4,73 @@ Simulation-first HIL CI farm for embedded firmware — Renode/QEMU targets on
 GitHub-hosted CI, automated fault injection & git-bisect localization.
 Hardware target is an interface, not yet implemented.
 
-## 這是什麼（一頁白話）
+## What this is (one page, plain language)
 
-P1（飛行紀錄器韌體）和 P2（RISC-V 開機鏈）每次改完程式，都要有人手動
-重跑測試才知道有沒有弄壞東西。這個專案把那件事自動化：
+Every time P1 (the flight-recorder firmware) and P2 (the RISC-V boot
+chain) change code, someone has to re-run the tests by hand to find out
+whether anything broke. This project automates that:
 
 ```
-push 到 GitHub
-  → GitHub-hosted CI 自動 build
-  → 在 Renode（P1）/ QEMU（P2）模擬裡啟動韌體
-  → 跑回歸測試 + 故障注入（模擬斷電、映像損壞、感測器凍結）
-  → 產出報告（Job Summary 表格 + log artifact）
-  → 若有 regression：git bisect 自動指出是哪一筆 commit 弄壞的
+push to GitHub
+  -> GitHub-hosted CI builds automatically
+  -> boot the firmware in simulation (Renode for P1 / QEMU for P2)
+  -> run regression tests + fault injection (simulated power cuts,
+     image corruption, sensor freeze)
+  -> produce a report (Job Summary table + log artifacts)
+  -> if something regressed: git bisect names the exact commit that broke it
 ```
 
-主軸只有一句：**任何韌體改動的 regression，幾分鐘內自動現形，
-並指出是哪一筆 commit 弄壞的。**
+One sentence is the whole point: **any firmware regression surfaces
+automatically within minutes, with the offending commit named.**
 
-## 誠實邊界（先講在前面）
+## Honest limits (stated up front)
 
-- 全部是**模擬**：Renode/QEMU 不是真硬體。模擬斷電（定點 reset /
-  kill 程序 / 截斷映像）測的是韌體的恢復**邏輯**，不是真實拔電的
-  物理行為（沒有電壓衰減、沒有不確定位元）。詳見 `docs/honest-gaps.md`。
-- 所有時間數字都是 simulated timing，永不寫成硬體實測。
-- 真板層目前只有介面（`targets/base.py`），沒有實作。未來買板後，
-  農場主機會用一台獨立小電腦接板，**永遠不用 Terry 的日常筆電**。
+- Everything is **simulation**: Renode/QEMU are not real hardware.
+  A simulated power cut (point reset / killing the process / truncating
+  an image) tests the firmware's recovery **logic**, not the physical
+  behavior of a real power loss (no voltage decay, no indeterminate
+  bits). See `docs/honest-gaps.md`.
+- All timing numbers are simulated timing, never presented as hardware
+  measurements.
+- The real-board layer is currently only an interface
+  (`targets/base.py`), not an implementation. If a board is bought
+  later, the farm host will be a dedicated small computer on the bench —
+  **never Terry's everyday laptop**.
 
-## CI 在哪跑
+## Where CI runs
 
-全部 GitHub-hosted runner（GitHub 的 Linux 機器，公開 repo 免費不限
-分鐘）。Terry 的 Windows 筆電不接 CI、不裝 runner。
-本地想自己跑 Renode/QEMU 驗證時，Windows 走 **WSL2**（在 WSL2 裡照
-Linux 流程裝 Renode/QEMU）；CI 結果一律以 hosted Linux 為準。
+Entirely on GitHub-hosted runners (GitHub's Linux machines; public repos
+get free unlimited minutes). Terry's Windows laptop is never part of CI
+and never runs a runner.
+For local Renode/QEMU checks on Windows, use **WSL2** (install
+Renode/QEMU inside WSL2 following the Linux flow); hosted Linux results
+are the reference.
 
-## 建議閱讀順序
+## Suggested reading order
 
-1. 本 README（全貌）
-2. `docs/architecture.md` — 元件邊界與資料流
-3. `bisect/` — 先跑一次玩具 demo（下方）， bisect 是本專案的主軸武器
-4. `docs/fault-injection.md` — 三類注入的做法與誠實邊界
-5. `docs/interfaces/` — 與 P1/P2 的介面合約（UART 協定是三專案合約）
-6. `targets/` — Renode/QEMU 兩個模擬 target 的接法
+1. This README (the whole picture)
+2. `docs/architecture.md` — component boundaries and data flow
+3. `bisect/` — run the toy demo first (below); bisect is this project's main weapon
+4. `docs/fault-injection.md` — how the three injection classes work, and their honest limits
+5. `docs/interfaces/` — the interface contracts with P1/P2 (the UART protocol is a three-project contract)
+6. `targets/` — how the Renode/QEMU simulation targets are wired
 
-## 先跑一次玩具 demo（5 分鐘，本地即可）
+## Run the toy demo first (5 minutes, local)
 
 ```bash
 python3 bisect/run_demo.py --repeats 3
 ```
 
-它會現場生成一個 14 個 commit 的玩具韌體 repo（第 9 個 commit 埋了
-ring buffer off-by-one），用 `bisect/bisect_check.sh`（消毒 wrapper）
-無人值守跑 `git bisect run`，驗證指名的 commit 是否就是埋 bug 的那個，
-並回報命中率。2026-12-29 實測：**3/3 命中**，每次 4 個 bisect 步驟
-（結果在 `results/bisect-demo-2026-12-29.json`）。
+It generates a toy firmware repo of 14 commits on the spot (commit 9
+hides a ring-buffer off-by-one), runs `git bisect run` unattended
+through `bisect/bisect_check.sh` (the sanitizing wrapper), verifies the
+named commit is the one with the planted bug, and reports the hit rate.
+Measured 2026-12-29: **3/3 hits**, 4 bisect steps per run
+(results in `results/bisect-demo-2026-12-29.json`).
 
-## 狀態
+## Status
 
-- W1（bisect 劇本）：✅ 玩具版完成 — 劇本 A 3/3、劇本 B（skip 路徑）3/3
-- W2（報告鏈 + Rust log 工具）：✅ 本地完成（report.py 測試 2/2、uart-anomaly cargo test 3/3 + golden logs）
-- W3（hosted workflow 建置）：✅ 完成 — ci-hosted 全綠（run #5），hil-sim 的 renode-smoke job 在雲端實跑 Renode 1.16.1 + STM32F746 + 官方 Dartino 範例通過（run #6，SMOKE_PASS）
-- MVP（接 P1 真身）：✅ 進行中 — P1 合約 v0.3 已交付，農場本地與雲端
-  (hil-sim p1-boot) 皆 PASS；corrupt-image 注入兩案抓到 P1 真缺口，
-  P1 修復後同 seed 驗證 PASS 結案；sensor-freeze 機制端到端實證
-  （MEAS 吻合），判定等 P1 M5；P2 全鏈 QEMU run PASS（BOOT_OK）。
+- W1 (bisect scenarios): ✅ toy version done — scenario A 3/3, scenario B (skip path) 3/3
+- W2 (reporting chain + Rust log tool): ✅ done locally (report.py tests 2/2, uart-anomaly cargo test 3/3 + golden logs)
+- W3 (hosted workflows): ✅ done — ci-hosted fully green (run #5); hil-sim's renode-smoke job ran Renode 1.16.1 + STM32F746 + the official Dartino example in the cloud and passed (run #6, SMOKE_PASS)
+- MVP (wiring up the real P1): ✅ in progress — P1 contract v0.3 delivered; the farm's boot run passes locally and in the cloud (hil-sim p1-boot); the two corrupt-image cases caught a real P1 gap, P1 fixed it, and the same-seed re-run verified the fix and closed the case; the sensor-freeze mechanism is proven end-to-end (MEAS match) with the detection verdict waiting on P1 M5; the P2 full-chain QEMU run passes (BOOT_OK).

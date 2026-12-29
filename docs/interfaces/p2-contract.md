@@ -1,17 +1,25 @@
-# P2 介面合約（P3 ← riscv-bootlab）
+# P2 interface contract (P3 <- riscv-bootlab)
 
-狀態：六項全數對齊（2026-12-29）。
+Status: all six items aligned (2026-12-29).
 
-1. ✅ QEMU 啟動指令：P2 `scripts/run-qemu.sh`（headless、serial to file、
-   每 run 換新 VARS 副本、支援 --icount/--kernel/--initrd/--extra）。
-2. ✅ 映像分工：P2 `docs/images.md`（OpenSBI 走 -bios、CODE→pflash0 唯讀、
-   VARS→pflash1、pflash 32MiB 定尺寸）。
-3. ✅ Boot sentinel：`BOOT_OK` 字串凍結（韌體-only boot 以 `Shell>` 為標記）。
-4. ✅ 確定性設定（2026-12-29 雙方確認生效）：`-icount shift=7,sleep=off`，
-   禁用 sleep=on / shift=auto；QEMU pin **9.2.4**（xPack）；升版兩邊同週
-   rebaseline（P2 重量五段預算、P3 重跑回歸基線 + bisect 命中率），
-   舊設定數字永不與新設定混比。P2 固定形狀 `-smp 2 -m 2048` 一併鎖定。
-   P3 側：呼叫時以 `--extra "-nic none"` 補無網路；判定只看 serial log
-   的 sentinel，不用 run-qemu.sh 的 exit code（124 不得透傳進 bisect）。
-5. ✅ Build 指令：P2 `scripts/build-all.sh`。
-6. ✅ virt 與真板差異清單：P2 `docs/virt-vs-hardware.md`。
+1. ✅ QEMU launch command: P2's `scripts/run-qemu.sh` (headless,
+   serial to file, a fresh VARS copy per run, supports
+   --icount/--kernel/--initrd/--extra).
+2. ✅ Image layout: P2's `docs/images.md` (OpenSBI via -bios,
+   CODE -> pflash0 read-only, VARS -> pflash1, pflash fixed at
+   exactly 32 MiB).
+3. ✅ Boot sentinel: the `BOOT_OK` string is frozen (for a
+   firmware-only boot, the `Shell>` prompt is the marker).
+4. ✅ Determinism settings (confirmed by both sides, effective
+   2026-12-29): `-icount shift=7,sleep=off`; sleep=on and shift=auto
+   are forbidden; QEMU pinned at **9.2.4** (xPack); on a version bump
+   both sides re-baseline in the same week (P2 re-measures its
+   five-stage budget, P3 re-runs the regression baseline + bisect hit
+   rate), and numbers from the old settings are never mixed with the
+   new. P2's fixed shape `-smp 2 -m 2048` is locked in as well.
+   P3 side: calls add `--extra "-nic none"` for no networking; the
+   verdict reads only the serial log's sentinel, never run-qemu.sh's
+   exit code (124 must not leak into bisect).
+5. ✅ Build command: P2's `scripts/build-all.sh`.
+6. ✅ virt-vs-real-board difference list: P2's
+   `docs/virt-vs-hardware.md`.

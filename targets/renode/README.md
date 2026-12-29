@@ -1,6 +1,15 @@
-# Renode target（P1）
+# Renode target (P1)
 
-狀態：smoke 已上線（`smoke/` — Renode 1.16.1 + STM32F746 + 官方 Dartino 範例，本地與雲端 CI 皆 SMOKE_PASS）；完整 target 實作等 P1 合約交付（見 docs/interfaces/p1-contract.md）。
-設計要點（定案計畫 §2.1）：renode-test（Robot）為測試入口、.resc 每場景一份、
-載入 macro 叫 `load` 不叫 `reset`、AdvanceImmediately 開、等待全用虛擬時間、
-UART 存檔用 CreateFileBackend 立即 flush、版本鎖定並寫入 meta.json。
+Status: the smoke is live (`smoke/` — Renode 1.16.1 + STM32F746 + the
+official Dartino example; SMOKE_PASS locally and in cloud CI), and the
+full target is implemented in `p1_target.py` against the delivered P1
+contract (see docs/interfaces/p1-contract.md): build via P1's Makefile,
+host tests from P1's JUnit, boot driven by the farm's own monitor
+commands, verdict from the contract marker sequence.
+Design points (approved plan, section 2.1): renode-test (Robot) is the
+test entry, one .resc per scenario, the load macro is named `load`
+never `reset`, AdvanceImmediately on, all waits in virtual time, UART
+archived with CreateFileBackend for immediate flushing, the version is
+pinned and written into meta.json.
+`session.py` adds an interactive monitor session (stdin-pipe) for
+mid-run injection: pause -> change the world -> resume.
