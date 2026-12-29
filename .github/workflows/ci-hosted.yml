@@ -20,5 +20,7 @@ jobs:
           pip install -q pytest
           python3 -m py_compile orchestrator/report.py bisect/run_demo.py tests/toy/make_toy_repo.py targets/base.py
           python3 -m pytest tests/test_report.py -q
-      - name: Bisect planted-bug demo (toy, fast)
+      - name: Bisect planted-bug demo, script A (toy, fast)
         run: python3 bisect/run_demo.py --repeats 3
+      - name: Bisect demo, script B (skip path)
+        run: python3 bisect/run_demo_b.py --repeats 3
