@@ -1,0 +1,87 @@
+{
+  "target": "p1-renode",
+  "build": {
+    "artefacts": {
+      "bootloader.elf": 20532,
+      "bootloader.bin": 1606,
+      "app_a.elf": 30672,
+      "app_a.bin": 1642,
+      "app_b.elf": 30672,
+      "app_b.bin": 1642,
+      "flash_image.bin": 1048576
+    },
+    "p1_results": {
+      "version": "0.1.0",
+      "renode_version": "1.16.1",
+      "artefacts": {
+        "bootloader.elf": {
+          "sha256": "5ea239270b95fe7afbbb57b0bbb5c90924a42b0ae5e731248cc9af25e02bf4ef",
+          "size": 20532
+        },
+        "bootloader.bin": {
+          "sha256": "86e3232ea2dfb00831bebc5156ef986bf0c00ed6267cab483a2edf0e6730f03c",
+          "size": 1606
+        },
+        "app_a.elf": {
+          "sha256": "e4fe3c00f02633facd3f379c70a8a2f6d85555a72df6897ce15b947f10c584a4",
+          "size": 30672
+        },
+        "app_a.bin": {
+          "sha256": "0a3db94d15d71d06973d5e7947649b9746dc51bad53e9a16f4f5beca5a217c76",
+          "size": 1642
+        },
+        "app_b.elf": {
+          "sha256": "f0f442381c5490d4d29e41491d9a92e30cb67d522ea8306c440cd6ccd1b91bc3",
+          "size": 30672
+        },
+        "app_b.bin": {
+          "sha256": "a88be17e63e177559f186fd3de81aed7724a0133b88ee89e984f862a9d5c2d1b",
+          "size": 1642
+        },
+        "flash_image.bin": {
+          "sha256": "5acce78ce3ea14982140bd6eef6fd91b56d21b73a377a8d871a2bceffb3d3400",
+          "size": 1048576
+        }
+      },
+      "host_tests": {
+        "total": 11,
+        "failures": 0
+      },
+      "renode_smoke": {
+        "total": 1,
+        "passed": 1
+      }
+    }
+  },
+  "host_tests": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0
+  },
+  "boot": {
+    "passed": true,
+    "markers_seen": [
+      "BOOT_START",
+      "BOOT_CONFIG",
+      "BOOT_JUMP",
+      "APP_START",
+      "SENSOR_PROBE_OK",
+      "SAMPLE_LOOP_START"
+    ],
+    "markers_expected": [
+      "BOOT_START",
+      "BOOT_CONFIG",
+      "BOOT_JUMP",
+      "APP_START",
+      "SENSOR_PROBE_OK",
+      "SAMPLE_LOOP_START"
+    ],
+    "markers_matched": 6,
+    "forbidden_seen": [],
+    "uart_log": "/home/hatch/workspace/hil-ci-farm/results/p1-run-2026-12-29/uart.log",
+    "wall_seconds": 87.6,
+    "virtual_seconds": 10,
+    "timing_basis": "simulated (Renode virtual time)"
+  },
+  "verdict": "PASS"
+}
