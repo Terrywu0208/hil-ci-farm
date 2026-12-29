@@ -1,0 +1,10 @@
+{
+  "case": "bitflip",
+  "seed": 42,
+  "target": "slot A image",
+  "sha256_src": "5acce78ce3ea14982140bd6eef6fd91b56d21b73a377a8d871a2bceffb3d3400",
+  "sha256_dst": "f8fbf90ed938d6f6492ffbdeddcacadc84da95e206fae0a598d934f734bccdf9",
+  "offset": 131218,
+  "before": 3,
+  "after": 252
+}

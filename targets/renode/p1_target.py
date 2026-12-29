@@ -70,7 +70,8 @@ class P1RenodeTarget:
                 "errors": int(suite.get("errors", 0))}
 
     # -- simulate -----------------------------------------------------------
-    def run_boot(self, out_dir: str | Path, virtual_seconds: int = 10) -> dict:
+    def run_boot(self, out_dir: str | Path, virtual_seconds: int = 10,
+                 flash_image: str | Path | None = None) -> dict:
         """Boot the full chain once; assert the contract marker sequence."""
         out = Path(out_dir).resolve()
         out.mkdir(parents=True, exist_ok=True)
@@ -82,7 +83,7 @@ class P1RenodeTarget:
             "mach create",
             "machine LoadPlatformDescription @platforms/boards/f7_bme280.repl",
             "sysbus LoadELF @./build/bootloader.elf",
-            "sysbus LoadBinary @./build/flash_image.bin 0x08000000",
+            f"sysbus LoadBinary @{flash_image if flash_image else './build/flash_image.bin'} 0x08000000",
             f"sysbus.usart2 CreateFileBackend @{uart_log} true",
             f"emulation RunFor '00:00:{virtual_seconds:02d}'",
             "quit",

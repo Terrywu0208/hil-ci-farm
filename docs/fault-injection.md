@@ -22,3 +22,9 @@
 合約 v0.2，見 docs/interfaces/p1-contract.md）。
 
 誠實邊界全文：`docs/honest-gaps.md`。
+
+## 實測紀錄（P1 v0.3，2026-12-29）
+corrupt-image 兩案（bitflip seed=42、crc-zero seed=7）：
+slot A 損壞 → BOOT_START → BOOT_CONFIG → BOOT_RECOVERY_UART，
+損壞 image 未被執行（安全不變量 PASS）；fallback 為 recovery 而非
+rollback 到有效 slot B — 是否符合設計意圖已轉 P1 確認。
