@@ -1,0 +1,24 @@
+{
+  "target": "p2-qemu-riscv64",
+  "build": {
+    "artefacts_present": true,
+    "missing": []
+  },
+  "boot": {
+    "passed": true,
+    "stages_expected": [
+      "BOOTMARK,ENTRY",
+      "BOOTMARK,READY",
+      "KERNEL_ALIVE",
+      "BOOT_OK riscv-bootlab"
+    ],
+    "stages_matched": 4,
+    "sentinel_seen": true,
+    "script_exit_code": 0,
+    "exit_code_note": "not a verdict input (124 = normal timeout end)",
+    "serial_log": "/home/hatch/workspace/hil-ci-farm/results/p2-run-2026-12-30/serial.log",
+    "wall_seconds": 240.3,
+    "timing_basis": "simulated (QEMU, icount shift=7)"
+  },
+  "verdict": "PASS"
+}

@@ -35,27 +35,39 @@ def main():
     env = dict(os.environ, RENODE_HOME=str(Path(args.renode_dir)))
     subprocess.run(["make", "sim-install"], cwd=p1, env=env,
                    check=True, capture_output=True)
+    SENSOR = "sysbus.i2c1.bme280"  # canonical monitor path (bare "bme280" errors)
     with RenodeSession(args.renode_dir, p1, console) as s:
         s.cmd("mach create")
         s.cmd("machine LoadPlatformDescription @platforms/boards/f7_bme280.repl")
         s.cmd("sysbus LoadELF @./build/bootloader.elf")
         s.cmd("sysbus LoadBinary @./build/flash_image.bin 0x08000000")
         s.cmd(f"sysbus.usart2 CreateFileBackend @{uart} true")
-        s.cmd("start", settle=3.0)
-        s.cmd("pause", settle=1.0)
-        s.cmd("bme280 Temperature", settle=1.0)
-        s.cmd(f"bme280 Temperature {FREEZE_TEMP}", settle=1.0)
-        s.cmd("bme280 Temperature", settle=1.0)
-        s.cmd("start", settle=5.0)
+        # Stimulus BEFORE start: if the mechanism works, the app's own
+        # MEAS line must report the injected temperature end-to-end.
+        s.cmd(f"{SENSOR} Temperature {FREEZE_TEMP}", settle=1.0)
+        s.cmd(f"{SENSOR} Temperature", settle=1.0)
+        s.cmd("start", settle=6.0)
         s.cmd("pause", settle=0.5)
     console_text = console.read_text(errors="replace")
     uart_text = uart.read_text(errors="replace") if uart.exists() else ""
-    # Renode echoes property values into the monitor console on get.
-    set_ok = FREEZE_TEMP.split(".")[0] in console_text
+    # Readback = the bare value line printed right after the get command.
+    lines = [ln.strip() for ln in console_text.splitlines()]
+    readback = None
+    for i, ln in enumerate(lines):
+        if ln.endswith(f"{SENSOR} Temperature") and i + 1 < len(lines):
+            readback = lines[i + 1]
+    import re
+    meas = re.search(r"MEAS temp_c_x100=(-?\d+)", uart_text)
+    meas_temp = int(meas.group(1)) if meas else None
+    expected_x100 = int(round(float(FREEZE_TEMP) * 100))
     manifest = {"injection": "sensor-freeze-mechanism-probe",
                 "sensor": "bme280 (I2C.BME280 @ i2c1 0x76)",
+                "monitor_path": SENSOR,
                 "property": "Temperature", "set_value": FREEZE_TEMP,
-                "console_mentions_value": set_ok,
+                "readback": readback,
+                "meas_temp_c_x100": meas_temp,
+                "expected_meas_x100": expected_x100,
+                "end_to_end_match": meas_temp == expected_x100,
                 "boot_completed": "SAMPLE_LOOP_START" in uart_text,
                 "verdict_scope": "mechanism only - detection verdict waits for P1 M5 FAULT_DETECTED"}
     (out / "inject-manifest.json").write_text(json.dumps(manifest, indent=2))

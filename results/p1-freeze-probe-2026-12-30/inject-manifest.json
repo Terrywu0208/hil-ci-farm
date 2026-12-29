@@ -1,0 +1,13 @@
+{
+  "injection": "sensor-freeze-mechanism-probe",
+  "sensor": "bme280 (I2C.BME280 @ i2c1 0x76)",
+  "monitor_path": "sysbus.i2c1.bme280",
+  "property": "Temperature",
+  "set_value": "21.500000",
+  "readback": "",
+  "meas_temp_c_x100": 2150,
+  "expected_meas_x100": 2150,
+  "end_to_end_match": true,
+  "boot_completed": true,
+  "verdict_scope": "mechanism only - detection verdict waits for P1 M5 FAULT_DETECTED"
+}

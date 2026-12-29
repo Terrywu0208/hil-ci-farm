@@ -64,5 +64,6 @@ ring buffer off-by-one），用 `bisect/bisect_check.sh`（消毒 wrapper）
 - W2（報告鏈 + Rust log 工具）：✅ 本地完成（report.py 測試 2/2、uart-anomaly cargo test 3/3 + golden logs）
 - W3（hosted workflow 建置）：✅ 完成 — ci-hosted 全綠（run #5），hil-sim 的 renode-smoke job 在雲端實跑 Renode 1.16.1 + STM32F746 + 官方 Dartino 範例通過（run #6，SMOKE_PASS）
 - MVP（接 P1 真身）：✅ 進行中 — P1 合約 v0.3 已交付，農場本地與雲端
-  (hil-sim p1-boot) 皆 PASS；corrupt-image 注入兩案 PASS（損壞 image
-  未被執行，fallback=recovery，已轉 P1 確認是否符合設計）
+  (hil-sim p1-boot) 皆 PASS；corrupt-image 注入兩案抓到 P1 真缺口，
+  P1 修復後同 seed 驗證 PASS 結案；sensor-freeze 機制端到端實證
+  （MEAS 吻合），判定等 P1 M5；P2 全鏈 QEMU run PASS（BOOT_OK）。

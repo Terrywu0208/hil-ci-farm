@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites><testsuite name="hil-farm-p1"><testcase classname="p1" name="artefacts_present" /><testcase classname="p1" name="boot_chain_sentinel" /></testsuite></testsuites>
