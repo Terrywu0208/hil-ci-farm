@@ -62,5 +62,5 @@ ring buffer off-by-one），用 `bisect/bisect_check.sh`（消毒 wrapper）
 
 - W1（bisect 劇本）：✅ 玩具版完成 — 劇本 A 3/3、劇本 B（skip 路徑）3/3
 - W2（報告鏈 + Rust log 工具）：✅ 本地完成（report.py 測試 2/2、uart-anomaly cargo test 3/3 + golden logs）
-- W3（hosted workflow 建置）：進行中
+- W3（hosted workflow 建置）：✅ ci-hosted 已上線且全綠（run #5，A/B 劇本在 GitHub runner 上各 3/3）；hil-sim 骨架已上線，Renode 1.16.1 實跑接線進行中
 - MVP（接 P1 真身）：等 P1 介面交付（`docs/interfaces/p1-contract.md`）
