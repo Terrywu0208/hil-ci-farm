@@ -21,6 +21,28 @@ concurrency:
   group: hil-sim-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  renode-smoke:
+    # Renode 1.16.1 (pinned by the P1 contract v0.2) + stock STM32F746
+    # board + Renode's official Dartino example ELF, headless.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Cache Renode 1.16.1 portable
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ~/sim-tools/renode_1.16.1_portable
+          key: renode-1.16.1-portable-${{ runner.os }}
+      - name: Install Renode 1.16.1 if cache miss
+        run: |
+          if [ ! -x ~/sim-tools/renode_1.16.1_portable/renode ]; then
+            mkdir -p ~/sim-tools
+            curl -sL -o /tmp/renode.tar.gz https://github.com/renode/renode/releases/download/v1.16.1/renode-1.16.1.linux-portable.tar.gz
+            tar -xzf /tmp/renode.tar.gz -C ~/sim-tools
+          fi
+          ~/sim-tools/renode_1.16.1_portable/renode --version || true
+      - name: STM32F746 smoke (official Dartino example)
+        run: RENODE_DIR=$HOME/sim-tools/renode_1.16.1_portable sh targets/renode/smoke/run_smoke.sh
   sim:
     runs-on: ubuntu-latest
     timeout-minutes: 45
