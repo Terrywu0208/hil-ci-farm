@@ -88,6 +88,56 @@ jobs:
           name: p1-ci-run
           path: results/p1-ci-run/
           retention-days: 14
+  p1-corrupt:
+    # Fault-injection regression: damage P1's flash image (seeded,
+    # manifest-recorded) and assert the damaged slot never executes
+    # and the bootloader falls back. Same seeds as the local runs.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Checkout P1 firmware
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: Terrywu0208/drone-flight-recorder
+          path: p1
+      - name: Cache Renode 1.16.1 portable
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ~/sim-tools/renode_1.16.1_portable
+          key: renode-1.16.1-portable-${{ runner.os }}
+      - name: Install Renode 1.16.1 if cache miss
+        run: |
+          if [ ! -x ~/sim-tools/renode_1.16.1_portable/renode ]; then
+            mkdir -p ~/sim-tools
+            curl -sL -o /tmp/renode.tar.gz https://github.com/renode/renode/releases/download/v1.16.1/renode-1.16.1.linux-portable.tar.gz
+            tar -xzf /tmp/renode.tar.gz -C ~/sim-tools
+          fi
+      - name: ARM toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc-arm-none-eabi
+      - name: Corrupt-image cases (bitflip seed 42, crc-zero seed 7)
+        run: |
+          export P1_REPO=$GITHUB_WORKSPACE/p1
+          export RENODE_DIR=$HOME/sim-tools/renode_1.16.1_portable
+          python3 inject/run_corrupt_case.py --case bitflip --seed 42 --out-dir results/p1-corrupt-bitflip
+          python3 inject/run_corrupt_case.py --case crc-zero --seed 7 --out-dir results/p1-corrupt-crczero
+      - name: Report (always, even on failure)
+        if: always()
+        run: |
+          for d in results/p1-corrupt-bitflip results/p1-corrupt-crczero; do
+            if [ -f "$d/junit.xml" ]; then
+              python3 orchestrator/report.py "$d/junit.xml" --title "Corrupt-image: $d" >> "$GITHUB_STEP_SUMMARY" || true
+            fi
+          done
+      - name: Upload run artefacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: p1-corrupt-runs
+          path: results/p1-corrupt-*/
+          retention-days: 14
   sim:
     runs-on: ubuntu-latest
     timeout-minutes: 45
