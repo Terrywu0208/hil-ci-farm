@@ -14,6 +14,9 @@ segfault ≥128 直接中止。所以所有判定必須先過 `bisect/bisect_che
 報命中率。實測紀錄在 `results/`。
 2026-12-29：3/3 命中（見 results/bisect-demo-2026-12-29.json）。
 
-## 劇本 B（skip 路徑，待做）
-區間放 2 個 build 不過的 commit → 預期 125 skip 後仍收斂，
-或誠實給候選清單（skip 貼著肇事者時 git 只能給清單，不硬湊單一答案）。
+## 劇本 B（skip 路徑）✅
+區間放 2 個 build 不過的 commit（第 4、5 個）→ wrapper 對它們回 125、
+bisect 跳過後仍收斂到埋 bug 的第 9 個 commit。
+2026-12-29：3/3 通過（results/bisect-demo-b-2026-12-29.json），
+含 wrapper 在壞 commit 上 exit code 恰為 125 的直接斷言。
+（若 skip 恰好貼著肇事者，git 只能給候選清單 — 那時誠實給清單，不硬湊單一答案。）

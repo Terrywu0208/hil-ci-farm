@@ -60,7 +60,7 @@ ring buffer off-by-one），用 `bisect/bisect_check.sh`（消毒 wrapper）
 
 ## 狀態
 
-- W1（bisect 劇本）：✅ 玩具版完成、驗收通過（3/3）
-- W2（報告鏈 + Rust log 工具）：進行中
+- W1（bisect 劇本）：✅ 玩具版完成 — 劇本 A 3/3、劇本 B（skip 路徑）3/3
+- W2（報告鏈 + Rust log 工具）：✅ 本地完成（report.py 測試 2/2、uart-anomaly cargo test 3/3 + golden logs）
 - W3（hosted workflow 建置）：進行中
 - MVP（接 P1 真身）：等 P1 介面交付（`docs/interfaces/p1-contract.md`）

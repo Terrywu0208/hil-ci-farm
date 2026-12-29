@@ -33,7 +33,7 @@ def one_run(idx, keep):
     sh(["git", "-C", str(repo), "bisect", "reset"])
     # bisect start <bad=HEAD> <good=first commit>
     sh(["git", "-C", str(repo), "bisect", "start", "HEAD", planted["first_sha"]])
-    run = sh(["git", "-C", str(repo), "bisect", "run", str(WRAPPER)], cwd=repo)
+    run = sh(["git", "-C", str(repo), "bisect", "run", "sh", str(WRAPPER)], cwd=repo)
     out = run.stdout + run.stderr
     m = re.search(r"^([0-9a-f]{40}) is the first bad commit", out, re.M)
     found = m.group(1) if m else None

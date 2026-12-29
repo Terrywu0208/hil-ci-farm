@@ -1,0 +1,33 @@
+{
+  "demo": "planted-bug bisect with unbuildable commits, script B",
+  "broken_commits": [
+    4,
+    5
+  ],
+  "repeats": 3,
+  "hits": 3,
+  "hit_rate": "3/3",
+  "runs": [
+    {
+      "run": 1,
+      "wrapper_skip_125_on_broken": true,
+      "planted_sha": "612c39143cfc0f584b3898aa084e0f1080d86fee",
+      "found_sha": "612c39143cfc0f584b3898aa084e0f1080d86fee",
+      "hit": true
+    },
+    {
+      "run": 2,
+      "wrapper_skip_125_on_broken": true,
+      "planted_sha": "63b96ee50a4c6b11e9877dac0893934e1de55d13",
+      "found_sha": "63b96ee50a4c6b11e9877dac0893934e1de55d13",
+      "hit": true
+    },
+    {
+      "run": 3,
+      "wrapper_skip_125_on_broken": true,
+      "planted_sha": "50dd04a2261b743056e0ba18b27f664615d24d5c",
+      "found_sha": "50dd04a2261b743056e0ba18b27f664615d24d5c",
+      "hit": true
+    }
+  ]
+}
