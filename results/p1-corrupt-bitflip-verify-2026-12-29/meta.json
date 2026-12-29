@@ -1,0 +1,55 @@
+{
+  "case": "bitflip",
+  "seed": 42,
+  "manifest": {
+    "case": "bitflip",
+    "seed": 42,
+    "target": "slot A image",
+    "sha256_src": "faae377d431f92c8490d8ff44fa74358289dc9c37a17d37856d42f2043d16299",
+    "sha256_dst": "f2a8a39510eb514e830148ac93f1198fd497bda0debd3e2d0c82225f5ee694b5",
+    "offset": 131218,
+    "before": 3,
+    "after": 252
+  },
+  "markers_seen": [
+    "BOOT_START",
+    "BOOT_CONFIG",
+    "BOOT_ROLLBACK",
+    "BOOT_JUMP",
+    "APP_START",
+    "SENSOR_PROBE_OK",
+    "SAMPLE_LOOP_START"
+  ],
+  "app_slots_seen": [
+    "B"
+  ],
+  "damaged_image_executed": false,
+  "fallback_observed": "rollback",
+  "boot": {
+    "passed": true,
+    "markers_seen": [
+      "BOOT_START",
+      "BOOT_CONFIG",
+      "BOOT_ROLLBACK",
+      "BOOT_JUMP",
+      "APP_START",
+      "SENSOR_PROBE_OK",
+      "SAMPLE_LOOP_START"
+    ],
+    "markers_expected": [
+      "BOOT_START",
+      "BOOT_CONFIG",
+      "BOOT_JUMP",
+      "APP_START",
+      "SENSOR_PROBE_OK",
+      "SAMPLE_LOOP_START"
+    ],
+    "markers_matched": 6,
+    "forbidden_seen": [],
+    "uart_log": "/home/hatch/workspace/hil-ci-farm/results/p1-corrupt-bitflip-verify-2026-12-29/uart.log",
+    "wall_seconds": 56.4,
+    "virtual_seconds": 10,
+    "timing_basis": "simulated (Renode virtual time)"
+  },
+  "verdict": "PASS"
+}

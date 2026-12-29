@@ -28,3 +28,13 @@ corrupt-image 兩案（bitflip seed=42、crc-zero seed=7）：
 slot A 損壞 → BOOT_START → BOOT_CONFIG → BOOT_RECOVERY_UART，
 損壞 image 未被執行（安全不變量 PASS）；fallback 為 recovery 而非
 rollback 到有效 slot B — 是否符合設計意圖已轉 P1 確認。
+
+裁示與驗證（2026-12-29 晚）：中央/P1 裁定為真行為缺口（選項 b） —
+「機器飛在外面收不回來」，active 壞掉又有有效 B 卻進 recovery 等於
+變磚。P1 修復（commit bd1e438）：驗證失敗不論 pending/active 先試
+另一 slot，BOOT_RECOVERY_UART 只留給兩槽皆無有效 image；fallback
+不寫回 config（bootloader 保持唯讀）。P3 用同一組 seed 重跑驗證：
+兩案皆 BOOT_ROLLBACK from=A to=B reason=bad_crc → BOOT_JUMP slot=B
+→ APP_START slot=B → 完整 app 序列，PASS。此案結案。
+（P3 側教訓：runner 的「損壞 image 未被執行」不變量原本不分 slot，
+修復後一度誤報 FAIL — 已改為 slot-aware 解析。）

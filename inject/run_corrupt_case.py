@@ -40,11 +40,18 @@ def main():
 
     boot = target.run_boot(out, flash_image=damaged.resolve())
     seen = boot["markers_seen"]
-    damaged_executed = "APP_START" in seen and "BOOT_JUMP" in seen
+    # The invariant is about the DAMAGED slot, not about any jump: after
+    # P1's rollback fix, BOOT_JUMP/APP_START on the healthy slot is the
+    # CORRECT outcome. Parse the slot actually booted from the UART log.
+    import re
+    uart_text = Path(boot["uart_log"]).read_text(errors="replace")
+    app_slots = re.findall(r"\[STAGE\] APP_START slot=(\w)", uart_text)
+    damaged_executed = "A" in app_slots
     fallback = ("rollback" if "BOOT_ROLLBACK" in seen else
                 "recovery_uart" if "BOOT_RECOVERY_UART" in seen else "none")
     meta = {"case": args.case, "seed": args.seed, "manifest": manifest,
-            "markers_seen": seen, "damaged_image_executed": damaged_executed,
+            "markers_seen": seen, "app_slots_seen": app_slots,
+            "damaged_image_executed": damaged_executed,
             "fallback_observed": fallback, "boot": boot,
             "verdict": "PASS" if not damaged_executed else "FAIL"}
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
@@ -54,7 +61,8 @@ def main():
         ("fallback_engaged", fallback != "none", f"fallback={fallback}"),
     ])
     print(json.dumps({k: meta[k] for k in
-                      ("case", "markers_seen", "damaged_image_executed",
+                      ("case", "markers_seen", "app_slots_seen",
+                       "damaged_image_executed",
                        "fallback_observed", "verdict")}, indent=2))
     return 0 if meta["verdict"] == "PASS" else 1
 
