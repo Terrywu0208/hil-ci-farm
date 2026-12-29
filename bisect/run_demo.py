@@ -35,8 +35,14 @@ def one_run(idx, keep):
     sh(["git", "-C", str(repo), "bisect", "start", "HEAD", planted["first_sha"]])
     run = sh(["git", "-C", str(repo), "bisect", "run", "sh", str(WRAPPER)], cwd=repo)
     out = run.stdout + run.stderr
-    m = re.search(r"^([0-9a-f]{40}) is the first bad commit", out, re.M)
-    found = m.group(1) if m else None
+    # Primary source: the refs/bisect/bad ref git maintains — parsing the
+    # human-readable output is version-sensitive (it changed wording across
+    # git releases), the ref is not. Fall back to the classic line anyway.
+    ref = sh(["git", "-C", str(repo), "rev-parse", "refs/bisect/bad"])
+    found = ref.stdout.strip() if ref.returncode == 0 else None
+    if not found:
+        m = re.search(r"^([0-9a-f]{40}) is the first bad commit", out, re.M)
+        found = m.group(1) if m else None
     sh(["git", "-C", str(repo), "bisect", "reset"])
     hit = (found == planted["planted_sha"])
     if not keep:

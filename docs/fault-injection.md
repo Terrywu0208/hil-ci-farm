@@ -17,6 +17,8 @@
 ## 3. 感測器凍結 sensor-freeze（三種，測不同 code path）
 值凍結（stale-data 偵測）/ hook 凍結（執行中途凍結的偵測時延）/
 感測器死亡（I2C timeout 路徑）。BME280 用 Renode 內建模型
-（`I2C.BME280`，P1 已由原始碼查證；P3 開工第一天實跑驗證）。
+（`I2C.BME280`）：平台已定 STM32F746 + Renode 1.16.1、i2c1 @ 0x76
+（F4 的 I2C 模型有缺陷會卡死，F7 經 P1 1000 輪壓力測試 0 失敗；
+合約 v0.2，見 docs/interfaces/p1-contract.md）。
 
 誠實邊界全文：`docs/honest-gaps.md`。

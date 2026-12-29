@@ -8,6 +8,11 @@ segfault ≥128 直接中止。所以所有判定必須先過 `bisect/bisect_che
 消毒 wrapper：build 不過→125、缺工具→125、harness 錯誤→125，
 只有真測試失敗才回 1；每步 3 票多數決，分裂→125。
 
+實作註記：bisect 一律以 `git bisect run sh <wrapper>` 呼叫 wrapper，
+不要直接 exec 它 — connector 的 snapshot 推送不保留檔案 executable bit，
+2026-12-29 hosted CI 因此實測 0/3（本地有 +x 所以本地全過）。
+這也是為什麼每個 demo 都要在 CI 再驗一次：本地綠 ≠ CI 綠。
+
 ## 驗收劇本 A（故意埋 bug）
 14 個 commit、第 9 個埋 ring buffer off-by-one，無人值守跑
 `git bisect run`，斷言指名 commit == 埋 bug 的 commit，整套重跑 ≥3 次
