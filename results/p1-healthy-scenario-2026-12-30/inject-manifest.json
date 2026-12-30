@@ -1,0 +1,10 @@
+{
+  "injection": "sensor-freeze scenario (healthy)",
+  "sensor": "bme280 (I2C.BME280 @ i2c1 0x76)",
+  "monitor_path": "sysbus.i2c1.bme280",
+  "boot_completed": true,
+  "health_fault_sensor_stale": false,
+  "stats_lines": 12,
+  "expected": "no HEALTH FAULT while a property varies at least every 5 s",
+  "verdict": "PASS"
+}

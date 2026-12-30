@@ -14,14 +14,21 @@
   with the same seeds — both cases now roll back to B and boot the app
   in full, PASS, case closed. See the ruling-and-verification section
   of docs/fault-injection.md.
-- sensor-freeze: **mechanism proven** (2026-12-30, freeze_probe.py).
-  The canonical monitor path is `sysbus.i2c1.bme280` (the bare name
-  bme280 errors with No such command — the first probe version went
-  false-green because of exactly that; fixed, and the record kept).
-  Setting Temperature=21.5 before boot makes P1's own MEAS line report
-  temp_c_x100=2150, an end-to-end match. But MEAS currently appears
-  only once, before the sample loop, so loop-phase freeze detection
-  still waits for P1's repeated telemetry or M5's FAULT_DETECTED —
-  the verdict is not wired, and we do not pretend otherwise.
-- power-cut: design is final (docs/fault-injection.md); it activates
-  once P1's WP progress emitters land (M3/M4).
+- sensor-freeze: **wired and passing** (2026-12-30, freeze_probe.py
+  --mode freeze|healthy). P1's ruling governs: the stale detector
+  (250 identical raw samples = 5 s) is CORRECT in simulation — a
+  static feed is a freeze by definition, no firmware sim exception.
+  Scenario rule (contract v0.4 clarification): healthy scenarios vary
+  at least one property (Temperature/Pressure/Humidity) at least
+  every 5 s; a stopped feed IS the freeze scenario and HEALTH FAULT
+  is the expected verdict line. Both modes PASS: freeze fires
+  `HEALTH FAULT sensor_stale`, healthy (vary every ~2 s) does not,
+  12 STATS lines. The detector is P1's M2 health task; the farm
+  supplies stimulus + verdict. (The mechanism probe's MEAS value
+  proof stands for the M1 era; M2 retired the MEAS line.)
+
+- power-cut: **wired and passing** (2026-12-30, power_cut.py).
+  In-process `machine Reset` via P1's load.resc macro at WP_LOG_*
+  checkpoints; 2-cut scenario PASS (recovered 0 -> 6 -> 30) and an
+  8-cut soak PASS (recovered climbs to 163, monotonic, no recovery
+  UART). OTA checkpoints (WP_OTA_*) join when P1 M4 lands.

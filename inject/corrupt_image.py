@@ -13,7 +13,12 @@ from pathlib import Path
 SLOT_A_BASE = 0x08020000
 FLASH_BASE = 0x08000000
 HEADER_LEN = 32
-IMAGE_CRC_OFFSET = 12  # flash_layout.h: image_crc32 at header+12, over the body
+# Contract v0.4 (P1 M2): the vector table moved from slot+32 to
+# slot+128 (Cortex-M vector tables need >=128B VTOR alignment; the old
+# placement was silently re-based by hardware). Bytes [32,128) are now
+# zero padding (still CRC-covered). A body bitflip must aim at >=128.
+IMAGE_VECTOR_OFFSET = 128  # flash_layout.h
+IMAGE_CRC_OFFSET = 12  # flash_layout.h: image_crc32 at header+12, over pad+body
 
 
 def corrupt(src: Path, dst: Path, case: str, seed: int) -> dict:
@@ -21,7 +26,7 @@ def corrupt(src: Path, dst: Path, case: str, seed: int) -> dict:
     rng = random.Random(seed)
     slot_off = SLOT_A_BASE - FLASH_BASE
     if case == "bitflip":
-        off = slot_off + HEADER_LEN + rng.randrange(0, 512)
+        off = slot_off + IMAGE_VECTOR_OFFSET + rng.randrange(0, 512)
         before = data[off]
         data[off] ^= 0xFF
         detail = {"offset": off, "before": before, "after": data[off]}

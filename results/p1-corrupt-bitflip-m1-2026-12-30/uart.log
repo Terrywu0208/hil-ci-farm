@@ -1,0 +1,8 @@
+[STAGE] BOOT_START build=dev
+[STAGE] BOOT_CONFIG gen=1 active=A pending=none boot_count=0
+[STAGE] BOOT_ROLLBACK from=A to=B reason=bad_crc
+[STAGE] BOOT_JUMP slot=B
+[STAGE] APP_START slot=B version=0.1.0
+[STAGE] SENSOR_PROBE_OK id=0x60
+MEAS temp_c_x100=0 press_pa=110000 hum_rh_x1024=1851
+[STAGE] SAMPLE_LOOP_START rate_hz=50

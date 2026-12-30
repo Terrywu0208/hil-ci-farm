@@ -5,9 +5,18 @@
 //! it stays out of the git-bisect verdict path (plan section 4).
 //!
 //! Marker grammar (the P1/P2 UART contract, docs/interfaces/):
-//!   [BOOT] stage=<name> t_ms=<int>
-//!   [LOG]  seq=<int> t_ms=<int> temp=<float>
+//!   Delivered v0.3 (P1, since 2026-12-29):
+//!     [STAGE] <NAME> k=v ...        (ordered stage sequence, no timestamps)
+//!     MEAS temp_c_x100=<int> press_pa=<int> hum_rh_x1024=<int>
+//!   Legacy proposal format (kept working):
+//!     [BOOT] stage=<name> t_ms=<int>
+//!     [LOG]  seq=<int> t_ms=<int> temp=<float>
 //! Lines that do not match are ignored but counted as unparsed.
+//!
+//! Checks 1 and 4 need timestamps, so they only fire on legacy-format
+//! logs; check 4b (stage-sequence consistency across runs) is the
+//! v0.3 counterpart. Freeze/seq checks apply to whichever sample
+//! stream a log carries ([LOG] lines, or MEAS readings in order).
 //!
 //! Checks:
 //!   1. Per-stage durations per run; across runs, a stage duration is
@@ -36,6 +45,8 @@ struct RunData {
     boot_marks: Vec<(String, i64)>,
     /// (seq, temp) per [LOG] line, in file order
     samples: Vec<(i64, String)>,
+    /// v0.3 [STAGE] names, in file order
+    stage_seq: Vec<String>,
     unparsed: usize,
 }
 
@@ -59,6 +70,25 @@ fn parse_run(name: &str, text: &str) -> RunData {
                     run.boot_marks.push((stage.to_string(), t));
                     continue;
                 }
+            }
+            run.unparsed += 1;
+        } else if line.starts_with("[STAGE]") {
+            // [STAGE] <NAME> k=v ... — the name is the second token.
+            match line.split_whitespace().nth(1) {
+                Some(name) => {
+                    run.stage_seq.push(name.to_string());
+                    continue;
+                }
+                None => run.unparsed += 1,
+            }
+        } else if line.starts_with("MEAS ") {
+            // v0.3 one-shot (for now) compensated reading; feed it to
+            // the sample stream so freeze detection works unchanged
+            // the day MEAS starts repeating in the sample loop.
+            if let Some(temp) = field(line, "temp_c_x100") {
+                let seq = run.samples.len() as i64 + 1;
+                run.samples.push((seq, temp.to_string()));
+                continue;
             }
             run.unparsed += 1;
         } else if line.starts_with("[LOG]") {
@@ -132,6 +162,31 @@ fn check_seq(run: &RunData, anomalies: &mut Vec<String>) {
     }
 }
 
+/// v0.3 logs carry no timestamps, so durations are unavailable; the
+/// cross-run check is sequence consistency instead. The canonical
+/// sequence is the one the majority of runs share (ties: first seen).
+fn check_stage_sequences(runs: &[RunData], anomalies: &mut Vec<String>) {
+    let with_seq: Vec<&RunData> = runs.iter().filter(|r| !r.stage_seq.is_empty()).collect();
+    if with_seq.len() < 2 {
+        return;
+    }
+    let mut counts: BTreeMap<&Vec<String>, usize> = BTreeMap::new();
+    for r in &with_seq {
+        *counts.entry(&r.stage_seq).or_default() += 1;
+    }
+    let canonical = counts.iter().max_by_key(|(_, c)| *c).map(|(s, _)| *s).unwrap();
+    for r in &with_seq {
+        if r.stage_seq != *canonical {
+            anomalies.push(format!(
+                "{}: stage sequence differs from the majority: got [{}], expected [{}]",
+                r.name,
+                r.stage_seq.join(", "),
+                canonical.join(", ")
+            ));
+        }
+    }
+}
+
 fn check_stage_outliers(runs: &[RunData], anomalies: &mut Vec<String>) {
     // stage -> [(run name, duration)]
     let mut by_stage: BTreeMap<String, Vec<(String, i64)>> = BTreeMap::new();
@@ -177,12 +232,16 @@ fn main() -> ExitCode {
     let mut anomalies = Vec::new();
     for run in &runs {
         println!(
-            "run {}: {} boot stages, {} samples, {} unparsed lines",
+            "run {}: {} boot stages, {} v0.3 stages, {} samples, {} unparsed lines",
             run.name,
             run.boot_marks.len(),
+            run.stage_seq.len(),
             run.samples.len(),
             run.unparsed
         );
+        if !run.stage_seq.is_empty() {
+            println!("  stages: {}", run.stage_seq.join(" -> "));
+        }
         for (stage, dur) in stage_durations(run) {
             println!("  stage {:<12} {} ms", stage, dur);
         }
@@ -190,6 +249,7 @@ fn main() -> ExitCode {
         check_seq(run, &mut anomalies);
     }
     check_stage_outliers(&runs, &mut anomalies);
+    check_stage_sequences(&runs, &mut anomalies);
     if anomalies.is_empty() {
         println!("OK: no anomalies");
         ExitCode::from(0)
@@ -227,6 +287,27 @@ mod tests {
         check_freeze(&run, &mut a);
         check_seq(&run, &mut a);
         assert_eq!(a.len(), 2, "{:?}", a);
+    }
+
+    #[test]
+    fn parses_v03_format() {
+        let text = "[STAGE] BOOT_START build=dev\n[STAGE] BOOT_JUMP slot=A\nMEAS temp_c_x100=2150 press_pa=110000 hum_rh_x1024=1851\n[STAGE] SAMPLE_LOOP_START rate_hz=50\n";
+        let run = parse_run("v03", text);
+        assert_eq!(run.stage_seq, vec!["BOOT_START", "BOOT_JUMP", "SAMPLE_LOOP_START"]);
+        assert_eq!(run.samples.len(), 1);
+        assert_eq!(run.samples[0].1, "2150");
+        assert_eq!(run.unparsed, 0);
+    }
+
+    #[test]
+    fn flags_sequence_mismatch() {
+        let good = parse_run("g", "[STAGE] A\n[STAGE] B\n");
+        let good2 = parse_run("g2", "[STAGE] A\n[STAGE] B\n");
+        let bad = parse_run("b", "[STAGE] A\n[STAGE] RECOVERY\n");
+        let mut a = Vec::new();
+        check_stage_sequences(&[good, good2, bad], &mut a);
+        assert_eq!(a.len(), 1, "{:?}", a);
+        assert!(a[0].contains("b:"));
     }
 
     #[test]

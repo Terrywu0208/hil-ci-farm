@@ -1,0 +1,10 @@
+{
+  "injection": "sensor-freeze scenario (freeze)",
+  "sensor": "bme280 (I2C.BME280 @ i2c1 0x76)",
+  "monitor_path": "sysbus.i2c1.bme280",
+  "boot_completed": true,
+  "health_fault_sensor_stale": true,
+  "stats_lines": 8,
+  "expected": "HEALTH FAULT sensor_stale present (detector fires on a static feed)",
+  "verdict": "PASS"
+}

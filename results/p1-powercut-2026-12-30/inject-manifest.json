@@ -1,0 +1,38 @@
+{
+  "injection": "point power-cut at WP checkpoints (simulated, in-process reset)",
+  "method": "load.resc macro reset + machine Reset; flash (MappedMemory) persists in-process",
+  "cuts": [
+    {
+      "at": "WP_LOG_PRE_COMMIT",
+      "occurrence": 3,
+      "uart_bytes_before": 667
+    },
+    {
+      "at": "WP_LOG_POST_COMMIT",
+      "occurrence": 2,
+      "uart_bytes_before": 2396
+    }
+  ],
+  "log_ready_sequence": [
+    {
+      "gen": 1,
+      "recovered": 0,
+      "erase_count": 0
+    },
+    {
+      "gen": 1,
+      "recovered": 6,
+      "erase_count": 0
+    },
+    {
+      "gen": 1,
+      "recovered": 30,
+      "erase_count": 0
+    }
+  ],
+  "recovered_monotonic_non_decreasing": true,
+  "stats_lines_after_final_boot": 0,
+  "boot_recovery_uart_seen": false,
+  "timing_basis": "simulated (Renode virtual time)",
+  "verdict": "FAIL"
+}

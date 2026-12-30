@@ -1,0 +1,8 @@
+[STAGE] BOOT_START build=dev
+[STAGE] BOOT_CONFIG gen=1 active=A pending=none boot_count=0
+[STAGE] BOOT_ROLLBACK from=A to=B reason=bad_crc
+[STAGE] BOOT_JUMP slot=B
+[STAGE] APP_START slot=B version=0.1.0
+[STAGE] SENSOR_PROBE_OK id=0x60
+[STAGE] RTOS_START tasks=4 tick_hz=1000
+ASSERT firmware/third_party/freertos/portable/GCC_ARM_CM7/port.c:331

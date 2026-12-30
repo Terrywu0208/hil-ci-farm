@@ -1,0 +1,10 @@
+{
+  "case": "crc-zero",
+  "seed": 7,
+  "target": "slot A image",
+  "sha256_src": "0fcbbd8b35ff2be8de9bc1801a86d9d04ff14b6b9572c5ceb21fba35cd54e651",
+  "sha256_dst": "3d14a786b4253eab2384f0bce2301d3e52ae538d3dea1d8d609c402de986d237",
+  "offset": 131084,
+  "before_hex": "aa0fa53a",
+  "after_hex": "00000000"
+}

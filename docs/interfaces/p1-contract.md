@@ -1,7 +1,14 @@
 # P1 interface contract (P3 <- drone-flight-recorder)
 
-Status: **v0.3 delivered** (2026-12-29; P1's `make ci` is green
-end-to-end). The UART protocol is a three-project contract; the freeze
+Status: **v0.5** (P1 M3, 2026-12-30). LOG_READY is live in its final
+form `LOG_READY gen=<g> recovered=<n> erase_count=<e>`, the WP_LOG_*
+checkpoints emit, and P1's load.resc now registers the `macro reset`
+this Renode build needs for `machine Reset` to behave like a
+hardware reset (a bare Reset otherwise zeroes PC/SP and halts the
+CPU). P3's power-cut injection is built on exactly that mechanism. v0.3 was delivered 2026-12-29
+with P1's `make ci` green end-to-end; v0.4 changes the image layout
+and adds the RTOS_START marker (item 4/6 below). P3 adjusted and
+re-verified the same day (see the v0.4 verification note at the end). The UART protocol is a three-project contract; the freeze
 point is week 3 of the P3 MVP (it becomes v1 then).
 The P3 consumer side is implemented: targets/renode/p1_target.py +
 orchestrator/run_p1.py; the first run passed on 2026-12-29 (host tests
@@ -37,7 +44,13 @@ What P1 provides (v0.3 delivery status, item by item):
    F7 I2C model behaves correctly (1000-round stress test, 0 failures).
 6. Flash layout (v0.2/v0.3, F746 sector map): S0 bootloader 32K,
    S1/S2 config, S4–S5 Slot A 384K, S6 Slot B 256K, S7 log 256K;
-   image size cap 256K. The machine-readable source of truth is P1's
+   image size cap 256K. **v0.4 image layout**: the application vector
+   table sits at slot+128 (IMAGE_VECTOR_OFFSET), not slot+32 —
+   Cortex-M vector tables need >=128-byte VTOR alignment and the old
+   placement was silently re-based by hardware (P1's FreeRTOS boot
+   self-check caught it). Bytes [32,128) are zero padding, included
+   in the CRC; image_length grew by 96 and the body shifted by +96.
+   P3's bitflip fixture now aims at >= slot+128. The machine-readable source of truth is P1's
    firmware/include/flash_layout.h: image CRC32 @ header+12, config
    CRC32 @ +16, config generation (+4) doubles as the config write
    counter, log erase_count @ sector header+4.
@@ -46,8 +59,8 @@ What P1 provides (v0.3 delivery status, item by item):
    injection tests "detection + rollback", for which CRC semantics
    are sufficient; no signature is additionally required. P3's
    injection offsets follow the sector map (never touching S0).
-7. Host test entry: ✅ `make test-host` (Unity, 11 tests, JUnit at
-   build/test-results.xml).
+7. Host test entry: ✅ `make test-host` (Unity; 11 tests at v0.3,
+   14 since M1; JUnit at build/test-results.xml).
 8. Write-progress markers: ✅ the names are fixed (the nine
    [PROGRESS] WP_* checkpoints + the firmware checkpoint() hook
    symbol); the emitters land with P1 M3/M4. The bootloader currently
@@ -55,3 +68,24 @@ What P1 provides (v0.3 delivery status, item by item):
    wait for M3/M4's flash_if), so P3's point power-cut injection
    activates only after the WP emitters land — it does not pretend
    to test what is not there.
+
+## v0.4 verification (P3, 2026-12-30)
+
+- run_p1 with the 7-marker sequence (incl. RTOS_START in the observed
+  position): PASS (results/p1-run-2026-12-30-v04b).
+- corrupt bitflip seed 42 with the corrected base: offset 242 within
+  the slot (>= 128, inside the body), PASS, rollback to B
+  (results/p1-corrupt-bitflip-v04-2026-12-30).
+- corrupt crc-zero seed 7 (offset unchanged, header+12): PASS,
+  rollback to B (results/p1-corrupt-crczero-v04-2026-12-30).
+- Sensor-stale semantics (P1 ruling, v0.4 clarification): the
+  `HEALTH FAULT sensor_stale` line the M2 health task emits in
+  simulation is a TRUE positive, not a false alarm — the detector
+  fires on 250 identical raw samples (5 s), a real BME280's raw low
+  bits always jitter, and Renode's static feed is a freeze by
+  definition. No firmware sim exception exists, by design. Farm
+  scenario rule: healthy scenarios vary at least one property at
+  least every 5 s; a stopped feed is the freeze scenario and the
+  HEALTH FAULT line is its expected verdict. P3 wired both modes
+  (inject/freeze_probe.py): freeze PASS (fault fired), healthy PASS
+  (varied every ~2 s, no fault).

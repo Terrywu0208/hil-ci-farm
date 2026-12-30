@@ -1,0 +1,55 @@
+{
+  "case": "crc-zero",
+  "seed": 7,
+  "manifest": {
+    "case": "crc-zero",
+    "seed": 7,
+    "target": "slot A image",
+    "sha256_src": "0fcbbd8b35ff2be8de9bc1801a86d9d04ff14b6b9572c5ceb21fba35cd54e651",
+    "sha256_dst": "3d14a786b4253eab2384f0bce2301d3e52ae538d3dea1d8d609c402de986d237",
+    "offset": 131084,
+    "before_hex": "aa0fa53a",
+    "after_hex": "00000000"
+  },
+  "markers_seen": [
+    "BOOT_START",
+    "BOOT_CONFIG",
+    "BOOT_ROLLBACK",
+    "BOOT_JUMP",
+    "APP_START",
+    "SENSOR_PROBE_OK",
+    "RTOS_START"
+  ],
+  "app_slots_seen": [
+    "B"
+  ],
+  "damaged_image_executed": false,
+  "fallback_observed": "rollback",
+  "boot": {
+    "passed": false,
+    "markers_seen": [
+      "BOOT_START",
+      "BOOT_CONFIG",
+      "BOOT_ROLLBACK",
+      "BOOT_JUMP",
+      "APP_START",
+      "SENSOR_PROBE_OK",
+      "RTOS_START"
+    ],
+    "markers_expected": [
+      "BOOT_START",
+      "BOOT_CONFIG",
+      "BOOT_JUMP",
+      "APP_START",
+      "SENSOR_PROBE_OK",
+      "SAMPLE_LOOP_START"
+    ],
+    "markers_matched": 5,
+    "forbidden_seen": [],
+    "uart_log": "/home/hatch/workspace/hil-ci-farm/results/p1-corrupt-crczero-m1-2026-12-30/uart.log",
+    "wall_seconds": 45.6,
+    "virtual_seconds": 10,
+    "timing_basis": "simulated (Renode virtual time)"
+  },
+  "verdict": "PASS"
+}

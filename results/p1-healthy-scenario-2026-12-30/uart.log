@@ -1,0 +1,19 @@
+[STAGE] BOOT_START build=dev
+[STAGE] BOOT_CONFIG gen=1 active=A pending=none boot_count=0
+[STAGE] BOOT_JUMP slot=A
+[STAGE] APP_START slot=A version=0.1.0
+[STAGE] SENSOR_PROBE_OK id=0x60
+[STAGE] RTOS_START tasks=4 tick_hz=1000
+[STAGE] SAMPLE_LOOP_START rate_hz=50
+STATS uptime_ms=1076 samples=50 drops=0 records=50 jitter_us_p50=0 jitter_us_p99=76659 jitter_us_max=76659 stack_sensor=460 stack_logger=448 stack_health=357 stack_telemetry=489 heap_free=89104
+STATS uptime_ms=2076 samples=100 drops=0 records=100 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76659 stack_sensor=460 stack_logger=448 stack_health=357 stack_telemetry=489 heap_free=89104
+STATS uptime_ms=3076 samples=150 drops=0 records=150 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76659 stack_sensor=460 stack_logger=448 stack_health=357 stack_telemetry=489 heap_free=89104
+STATS uptime_ms=4076 samples=200 drops=0 records=200 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76659 stack_sensor=460 stack_logger=448 stack_health=357 stack_telemetry=489 heap_free=89104
+STATS uptime_ms=5076 samples=250 drops=0 records=250 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76659 stack_sensor=460 stack_logger=448 stack_health=357 stack_telemetry=489 heap_free=89104
+STATS uptime_ms=6076 samples=300 drops=0 records=300 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76659 stack_sensor=460 stack_logger=448 stack_health=357 stack_telemetry=489 heap_free=89104
+STATS uptime_ms=7076 samples=350 drops=0 records=350 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76659 stack_sensor=460 stack_logger=448 stack_health=357 stack_telemetry=489 heap_free=89104
+STATS uptime_ms=8076 samples=400 drops=0 records=400 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76659 stack_sensor=460 stack_logger=448 stack_health=357 stack_telemetry=489 heap_free=89104
+STATS uptime_ms=9076 samples=450 drops=0 records=450 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76659 stack_sensor=460 stack_logger=448 stack_health=357 stack_telemetry=489 heap_free=89104
+STATS uptime_ms=10076 samples=500 drops=0 records=500 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76659 stack_sensor=460 stack_logger=448 stack_health=357 stack_telemetry=489 heap_free=89104
+STATS uptime_ms=11076 samples=550 drops=0 records=550 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76659 stack_sensor=460 stack_logger=448 stack_health=357 stack_telemetry=489 heap_free=89104
+STATS uptime_ms=12076 samples=600 drops=0 records=600 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76659 stack_sensor=460 stack_logger=448 stack_health=357 stack_telemetry=489 heap_free=89104

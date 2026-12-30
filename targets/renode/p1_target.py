@@ -19,7 +19,14 @@ from pathlib import Path
 
 EXPECTED_MARKERS = [
     "BOOT_START", "BOOT_CONFIG", "BOOT_JUMP",
-    "APP_START", "SENSOR_PROBE_OK", "SAMPLE_LOOP_START",
+    "APP_START", "SENSOR_PROBE_OK",
+    # v0.5 (P1 M3): LOG_READY (flash_log scan done) precedes RTOS_START.
+    "LOG_READY",
+    # v0.4 (P1 M2): RTOS_START is printed just before the scheduler
+    # starts; SAMPLE_LOOP_START is printed by a task afterwards, so
+    # the observed order is RTOS_START -> SAMPLE_LOOP_START
+    # (verified on the wire 2026-12-30, results/p1-run-2026-12-30-v04).
+    "RTOS_START", "SAMPLE_LOOP_START",
 ]
 FORBIDDEN_MARKERS = ["BOOT_RECOVERY_UART", "SENSOR_PROBE_FAIL"]
 
@@ -39,6 +46,19 @@ class P1RenodeTarget:
         self.p1 = Path(p1_repo).resolve()
         self.renode = Path(renode_dir).resolve()
         self.env = dict(os.environ, RENODE_HOME=str(self.renode))
+        # The ARM toolchain is not on every shell's PATH (it lives in
+        # P1's work dir). A farm run must not depend on ambient PATH:
+        # prepend the toolchain bin when it exists. Override with
+        # ARM_TOOLCHAIN_BIN. (Observed 2026-12-30: identical farm runs
+        # alternately built or failed with Error 127 depending on the
+        # caller's PATH.)
+        tc = os.environ.get(
+            "ARM_TOOLCHAIN_BIN",
+            str(Path.home() / "workspace" / "drone-flight-recorder-work" /
+                "toolchain" / "arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi" / "bin"))
+        if (Path(tc) / "arm-none-eabi-gcc").exists() and \
+                tc not in self.env.get("PATH", ""):
+            self.env["PATH"] = tc + os.pathsep + self.env.get("PATH", "")
 
     # -- build ------------------------------------------------------------
     def build(self) -> dict:
