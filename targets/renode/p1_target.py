@@ -134,8 +134,15 @@ class P1RenodeTarget:
                 idx += 1
         forbidden = [m for m in FORBIDDEN_MARKERS if m in seen]
         passed = (idx == len(EXPECTED_MARKERS)) and not forbidden
+        # Flash counters from LOG_READY (contract v0.5): surfaced in
+        # every run's meta so erase/generation trends are trackable
+        # across runs without scraping logs by hand.
+        lr = re.search(r"LOG_READY gen=(\d+) recovered=(\d+) erase_count=(\d+)", text)
+        log_ready = ({"gen": int(lr.group(1)), "recovered": int(lr.group(2)),
+                      "erase_count": int(lr.group(3))} if lr else None)
         return {
             "passed": passed,
+            "log_ready": log_ready,
             "markers_seen": seen,
             "markers_expected": EXPECTED_MARKERS,
             "markers_matched": idx,

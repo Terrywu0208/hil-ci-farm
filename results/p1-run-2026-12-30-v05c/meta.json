@@ -1,0 +1,96 @@
+{
+  "target": "p1-renode",
+  "build": {
+    "artefacts": {
+      "bootloader.elf": 20480,
+      "bootloader.bin": 1626,
+      "app_a.elf": 128024,
+      "app_a.bin": 12420,
+      "app_b.elf": 128024,
+      "app_b.bin": 12420,
+      "flash_image.bin": 1048576
+    },
+    "p1_results": {
+      "version": "0.1.0",
+      "renode_version": "1.16.1",
+      "artefacts": {
+        "bootloader.elf": {
+          "sha256": "32e4983cb9f71116e0fb6dcf338c82b324293c48a6402a55314749b892d7d8e1",
+          "size": 20480
+        },
+        "bootloader.bin": {
+          "sha256": "8f6dcc0ebca18603c678ed9f4b5335074f645692ce9285eaf1fd64e021005b4a",
+          "size": 1626
+        },
+        "app_a.elf": {
+          "sha256": "55044d75d458e059d41a4aa7bee0f80d67bf7619cf8a1cd6e1b63ad1aeed49e3",
+          "size": 128024
+        },
+        "app_a.bin": {
+          "sha256": "d3c99a4fab9f028ec1c75b4b26a71a96a6b8a154f168084ba0b48965f0ef87f6",
+          "size": 12420
+        },
+        "app_b.elf": {
+          "sha256": "9f52929d4336abe2e8c87ad29d50bd5bb6a9e2543f2b7fd464d07c731876b5a6",
+          "size": 128024
+        },
+        "app_b.bin": {
+          "sha256": "55220e3116ab5fc7c30d406048d5d3e0d0e9bf29f2dfec372e34b10899f7d6f2",
+          "size": 12420
+        },
+        "flash_image.bin": {
+          "sha256": "ddfc79d6ffcf35775f5f0168ad0ab4227decd0e8a4871b44581b4d426f238d91",
+          "size": 1048576
+        }
+      },
+      "host_tests": {
+        "total": 25,
+        "failures": 0
+      },
+      "renode_smoke": {
+        "total": 3,
+        "passed": 3
+      }
+    }
+  },
+  "host_tests": {
+    "tests": 25,
+    "failures": 0,
+    "errors": 0
+  },
+  "boot": {
+    "passed": true,
+    "log_ready": {
+      "gen": 1,
+      "recovered": 0,
+      "erase_count": 0
+    },
+    "markers_seen": [
+      "BOOT_START",
+      "BOOT_CONFIG",
+      "BOOT_JUMP",
+      "APP_START",
+      "SENSOR_PROBE_OK",
+      "LOG_READY",
+      "RTOS_START",
+      "SAMPLE_LOOP_START"
+    ],
+    "markers_expected": [
+      "BOOT_START",
+      "BOOT_CONFIG",
+      "BOOT_JUMP",
+      "APP_START",
+      "SENSOR_PROBE_OK",
+      "LOG_READY",
+      "RTOS_START",
+      "SAMPLE_LOOP_START"
+    ],
+    "markers_matched": 8,
+    "forbidden_seen": [],
+    "uart_log": "/home/hatch/workspace/hil-ci-farm/results/p1-run-2026-12-30-v05c/uart.log",
+    "wall_seconds": 56.6,
+    "virtual_seconds": 10,
+    "timing_basis": "simulated (Renode virtual time)"
+  },
+  "verdict": "PASS"
+}

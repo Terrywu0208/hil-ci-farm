@@ -70,7 +70,28 @@ Measured 2026-12-29: **3/3 hits**, 4 bisect steps per run
 
 ## Status
 
-- W1 (bisect scenarios): ✅ toy version done — scenario A 3/3, scenario B (skip path) 3/3
-- W2 (reporting chain + Rust log tool): ✅ done locally (report.py tests 2/2, uart-anomaly cargo test 3/3 + golden logs)
-- W3 (hosted workflows): ✅ done — ci-hosted fully green (run #5); hil-sim's renode-smoke job ran Renode 1.16.1 + STM32F746 + the official Dartino example in the cloud and passed (run #6, SMOKE_PASS)
-- MVP (wiring up the real P1): ✅ in progress — P1 contract v0.3 delivered; the farm's boot run passes locally and in the cloud (hil-sim p1-boot); the two corrupt-image cases caught a real P1 gap, P1 fixed it, and the same-seed re-run verified the fix and closed the case; the sensor-freeze mechanism is proven end-to-end (MEAS match) with the detection verdict waiting on P1 M5; the P2 full-chain QEMU run passes (BOOT_OK).
+- W1 (bisect scenarios): ✅ done — scenario A 3/3 and scenario B
+  (skip path) 3/3, locally and in cloud CI.
+- W2 (reporting chain + Rust log tool): ✅ done — report.py, and
+  uart-anomaly now parses the delivered v0.3/v0.5 UART grammar
+  ([STAGE] sequences + MEAS) with cross-run sequence checks
+  (cargo test 5/5).
+- W3 (hosted workflows): ✅ done — ci-hosted and hil-sim run in the
+  cloud; hil-sim #16 (2026-12-30) is fully green across
+  renode-smoke / p1-boot / p1-corrupt / sim.
+- MVP (the real P1, contract v0.5): ✅ wired — boot gate asserts the
+  8-marker sequence through LOG_READY and RTOS_START; P1 host tests
+  tracked per run (14/14 at M1+); LOG_READY flash counters
+  (gen / recovered / erase_count) are surfaced in every run's meta.
+- Fault injection: ✅ all three classes live. Corrupt-image caught a
+  real P1 rollback gap (fixed by P1, same-seed verified, case
+  closed) and tracks the v0.4 layout change. Sensor freeze is a
+  wired differential pair under P1's ruling (static feed fires
+  HEALTH FAULT; varied feed does not). Point power-cut at WP_LOG_*
+  checkpoints passes, including an 8-cut soak (recovered records
+  climb to 163, monotonic).
+- P2 (QEMU): ✅ full chain passes locally (BOOT_OK riscv-bootlab,
+  4/4 stages, icount settings frozen with P2).
+- Waiting on P1: M4 (OTA checkpoints WP_OTA_* / IMAGE_CONFIRMED ->
+  OTA power-cut + bisect scenario C) and M5 (FAULT_DETECTED /
+  `make faults` -> hook-freeze and sensor-death variants).
