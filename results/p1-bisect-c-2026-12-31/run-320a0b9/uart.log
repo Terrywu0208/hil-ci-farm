@@ -1,0 +1,3 @@
+[STAGE] BOOT_START build=320a0b9
+[STAGE] BOOT_CONFIG gen=1 active=A pending=none boot_count=0
+[STAGE] BOOT_RECOVERY_UART

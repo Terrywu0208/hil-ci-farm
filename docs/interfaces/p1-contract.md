@@ -1,6 +1,11 @@
 # P1 interface contract (P3 <- drone-flight-recorder)
 
-Status: **v0.5** (P1 M3, 2026-12-30). LOG_READY is live in its final
+Status: **v0.6** (P1 M4+M5, 2026-12-31; farm re-verified the same
+day: baseline boot gate, OTA cut/clean scenarios, faults gate 6/6,
+bisect scenario C). OTA wire protocol, WP_OTA_* checkpoints (all
+progress markers now carry bytes_done/bytes_total), IMAGE_CONFIRMED
+and BOOT_ROLLBACK reason=unconfirmed are live; RTOS_START reports
+tasks=5. Earlier: **v0.5** (P1 M3, 2026-12-30). LOG_READY is live in its final
 form `LOG_READY gen=<g> recovered=<n> erase_count=<e>`, the WP_LOG_*
 checkpoints emit, and P1's load.resc now registers the `macro reset`
 this Renode build needs for `machine Reset` to behave like a

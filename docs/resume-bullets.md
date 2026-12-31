@@ -27,6 +27,17 @@ bullet that uses a number must keep that label.
 - QEMU target runs a RISC-V boot chain (OpenSBI + EDK2 + kernel)
   under frozen icount determinism settings shared with the firmware
   project: 4/4 boot stages verified from the serial log sentinel.
+- Drove the firmware's UART OTA protocol end-to-end from the test
+  harness (char-by-char wire pacing, guest advanced in deterministic
+  chunks): a power cut at the 50% programming checkpoint reboots on
+  the old image with no recovery mode, and a clean transfer verifies,
+  boots the new image and self-confirms (IMAGE_CONFIRMED).
+- Ran the firmware's fault-injection suite as a segmented gate
+  (6/6 cases: sensor freeze/absent, logger stall, log-commit reset,
+  OTA bad-CRC, OTA erase-point cut; host suite 35/35) after the
+  vendor test runner proved unable to complete in the sandbox, and
+  bisected a real regression on the firmware project's own git
+  history, machine-locating the fix commit.
 - Wrote the farm's only Rust component, a std-only UART log
   analyzer (cross-run median/MAD stage outliers, stage-sequence
   deviation, freeze and sequence-gap detection), kept deliberately

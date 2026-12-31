@@ -1,0 +1,16 @@
+08:13:52.8364 [INFO] Loaded monitor commands from: /home/hatch/sim-tools/renode_1.16.1_portable/scripts/monitor.py
+Renode, version 1.16.1 (d66b0c2a-202602160923)
+
+
+(monitor) mach create; machine LoadPlatformDescription @platforms/boards/f7_bme280.repl; sysbus LoadELF @./build/bootloader.elf; sysbus LoadBinary @/home/hatch/workspace/hil-ci-farm/results/p1-bisect-c-2026-12-31/run-320a0b9/flash_image.damaged.bin 0x08000000; sysbus.usart2 CreateFileBackend @/home/hatch/workspace/hil-ci-farm/results/p1-bisect-c-2026-12-31/run-320a0b9/uart.log true; emulation RunFor '00:00:10'; quit
+
+08:13:53.0150 [INFO] System bus created.
+08:13:55.9905 [INFO] sysbus: Loading block of 1610 bytes length at 0x8000000.
+08:13:56.1030 [INFO] sysbus: Loading block of 1048576 bytes length at 0x8000000.
+08:13:56.7746 [INFO] cpu: Guessing VectorTableOffset value to be 0x8000000.
+08:13:56.7948 [INFO] cpu: Setting initial values: PC = 0x8000565, SP = 0x20010000.
+08:13:56.7975 [INFO] machine-0: Machine started.
+08:14:06.8074 [INFO] machine-0: Machine paused.
+Renode is quitting
+
+08:14:07.0176 [INFO] machine-0: Disposed.

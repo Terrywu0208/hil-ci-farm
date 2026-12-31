@@ -1,0 +1,4 @@
+[STAGE] SAMPLE_LOOP_START rate_hz=50
+STATS uptime_ms=1081 samples=50 drops=0 records=0 log_bytes=0 jitter_us_p50=0 jitter_us_p99=76666 jitter_us_max=76666 stack_sensor=460 stack_logger=475 stack_health=357 stack_telemetry=489 heap_free=85936
+STATS uptime_ms=2081 samples=100 drops=0 records=0 log_bytes=0 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76666 stack_sensor=460 stack_logger=475 stack_health=357 stack_telemetry=489 heap_free=85936
+STATS uptime_ms=3081 samples=102 drops=48 records=0 log_bytes=0 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76666 stack_sensor=460 stack_logger=475 stack_health=357 stack_telemetry=489 heap_free=85936

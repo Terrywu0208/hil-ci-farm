@@ -1,0 +1,19 @@
+{
+  "injection": "OTA power-cut at WP_OTA_PROGRAM_50 + clean OTA transfer",
+  "method": "two segmented sessions; char-by-char WriteChar wire driving; guest paused and advanced in RunFor chunks; cut via load.resc macro reset; verdicts from final logs",
+  "ota_body_bytes": 1328,
+  "cut": {
+    "checkpoint_hit": true,
+    "booted_slot_after_cut": "A",
+    "recovery_uart_seen": false,
+    "sample_loop_after_cut": true
+  },
+  "clean": {
+    "verify_ok": true,
+    "pending_set_b": true,
+    "booted_new_image": true,
+    "image_confirmed": true
+  },
+  "timing_basis": "simulated (Renode virtual time)",
+  "verdict": "PASS"
+}

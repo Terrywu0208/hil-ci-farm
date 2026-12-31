@@ -1,0 +1,50 @@
+{
+  "case": "bitflip",
+  "seed": 42,
+  "manifest": {
+    "case": "bitflip",
+    "seed": 42,
+    "target": "slot A image",
+    "sha256_src": "a1db614c0c0536f9bec69bf22f72658bec5c5ad86906af16ef9f7732c4950be8",
+    "sha256_dst": "5883b374b22070313c7d82e08b781edeb08a0d00fb12e212cb0fc4cc5ee11c0b",
+    "offset": 131314,
+    "before": 106,
+    "after": 149
+  },
+  "markers_seen": [
+    "BOOT_START",
+    "BOOT_CONFIG",
+    "BOOT_RECOVERY_UART"
+  ],
+  "app_slots_seen": [],
+  "damaged_image_executed": false,
+  "fallback_observed": "recovery_uart",
+  "boot": {
+    "passed": false,
+    "log_ready": null,
+    "markers_seen": [
+      "BOOT_START",
+      "BOOT_CONFIG",
+      "BOOT_RECOVERY_UART"
+    ],
+    "markers_expected": [
+      "BOOT_START",
+      "BOOT_CONFIG",
+      "BOOT_JUMP",
+      "APP_START",
+      "SENSOR_PROBE_OK",
+      "LOG_READY",
+      "RTOS_START",
+      "SAMPLE_LOOP_START"
+    ],
+    "markers_matched": 2,
+    "forbidden_seen": [
+      "BOOT_RECOVERY_UART"
+    ],
+    "uart_log": "/home/hatch/workspace/hil-ci-farm/results/p1-bisect-c-2026-12-31/run-320a0b9/uart.log",
+    "wall_seconds": 19.6,
+    "virtual_seconds": 10,
+    "timing_basis": "simulated (Renode virtual time)"
+  },
+  "verdict": "PASS"
+}

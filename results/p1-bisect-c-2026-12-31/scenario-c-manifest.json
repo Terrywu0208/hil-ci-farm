@@ -1,0 +1,12 @@
+{
+  "scenario": "C \u2014 real P1 history, corrupt-active-image fallback",
+  "history_commits": 11,
+  "endpoints": {
+    "320a0b9": "recovery_uart",
+    "bd1e438": "rollback"
+  },
+  "bisect_boundary_found": "bd1e438",
+  "scope_note": "Adjacent-commit pair in an 11-commit milestone-snapshot history; the bisect converges in one step by construction. Multi-step proof lives in scenarios A/B.",
+  "timing_basis": "simulated (Renode virtual time)",
+  "verdict": "PASS"
+}

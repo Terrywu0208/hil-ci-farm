@@ -1,0 +1,54 @@
+bd1e438aa0003d8f1eeebf2b40c6c2fe9c733909 is the first fixed commit
+commit bd1e438aa0003d8f1eeebf2b40c6c2fe9c733909
+Author: CHIA-EN WU <75594915+Terrywu0208@users.noreply.github.com>
+Date:   Tue Dec 29 07:55:22 2026 -0800
+
+    Fix corrupt-active-image fallback (P3 farm finding #1)
+    
+    Ruling: a corrupt active image must fall back to the other slot when it holds a valid image; BOOT_RECOVERY_UART is reserved for 'no valid image anywhere' — a field device has no UART operator, so recovery-with-valid-image-unused would be a brick by another name.
+    
+    - bootloader: image_check() returns failure class (bad_header vs bad_crc); fallback now applies to whichever slot was the target (pending or active); fallback is re-derived per boot, not persisted (bootloader stays read-only until flash_if, M3/M4)
+    - tests/renode/rollback.robot: corrupt-body (bad_crc) and corrupt-magic (bad_header) fixtures via tools/corrupt_image.py, both assert BOOT_ROLLBACK -> BOOT_JUMP slot=B -> APP_START slot=B
+    - make ci: host 11/11, Renode suites 3/3
+    - docs: BOOT_ROLLBACK semantics clarified in uart-protocol.md; ruling recorded in bootloader module doc + contract status box
+
+ Makefile                    | 10 ++++++++--
+ docs/interface-contract.md  |  5 +++++
+ docs/modules/bootloader.md  | 10 ++++++++++
+ docs/uart-protocol.md       |  3 +++
+ firmware/boot/bootloader.c  | 37 ++++++++++++++++++++++++-------------
+ tests/renode/rollback.robot | 25 +++++++++++++++++++++++++
+ tools/corrupt_image.py      | 25 +++++++++++++++++++++++++
+ 7 files changed, 100 insertions(+), 15 deletions(-)
+ create mode 100644 tests/renode/rollback.robot
+ create mode 100644 tools/corrupt_image.py
+running '/usr/bin/python3' '/home/hatch/workspace/hil-ci-farm/results/p1-bisect-c-2026-12-31/bisect_wrapper.py'
+bd1e438aa0003d8f1eeebf2b40c6c2fe9c733909 is the first fixed commit
+commit bd1e438aa0003d8f1eeebf2b40c6c2fe9c733909
+Author: CHIA-EN WU <75594915+Terrywu0208@users.noreply.github.com>
+Date:   Tue Dec 29 07:55:22 2026 -0800
+
+    Fix corrupt-active-image fallback (P3 farm finding #1)
+    
+    Ruling: a corrupt active image must fall back to the other slot when it holds a valid image; BOOT_RECOVERY_UART is reserved for 'no valid image anywhere' — a field device has no UART operator, so recovery-with-valid-image-unused would be a brick by another name.
+    
+    - bootloader: image_check() returns failure class (bad_header vs bad_crc); fallback now applies to whichever slot was the target (pending or active); fallback is re-derived per boot, not persisted (bootloader stays read-only until flash_if, M3/M4)
+    - tests/renode/rollback.robot: corrupt-body (bad_crc) and corrupt-magic (bad_header) fixtures via tools/corrupt_image.py, both assert BOOT_ROLLBACK -> BOOT_JUMP slot=B -> APP_START slot=B
+    - make ci: host 11/11, Renode suites 3/3
+    - docs: BOOT_ROLLBACK semantics clarified in uart-protocol.md; ruling recorded in bootloader module doc + contract status box
+
+ Makefile                    | 10 ++++++++--
+ docs/interface-contract.md  |  5 +++++
+ docs/modules/bootloader.md  | 10 ++++++++++
+ docs/uart-protocol.md       |  3 +++
+ firmware/boot/bootloader.c  | 37 ++++++++++++++++++++++++-------------
+ tests/renode/rollback.robot | 25 +++++++++++++++++++++++++
+ tools/corrupt_image.py      | 25 +++++++++++++++++++++++++
+ 7 files changed, 100 insertions(+), 15 deletions(-)
+ create mode 100644 tests/renode/rollback.robot
+ create mode 100644 tools/corrupt_image.py
+bisect found first bad commit
+Traceback (most recent call last):
+  File "/home/hatch/workspace/hil-ci-farm/results/p1-bisect-c-2026-12-31/bisect_wrapper.py", line 5, in <module>
+    from bisect.run_scenario_c import fallback_at
+ModuleNotFoundError: No module named 'bisect.run_scenario_c'; 'bisect' is not a package

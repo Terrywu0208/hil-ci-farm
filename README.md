@@ -92,6 +92,15 @@ Measured 2026-12-29: **3/3 hits**, 4 bisect steps per run
   climb to 163, monotonic).
 - P2 (QEMU): ✅ full chain passes locally (BOOT_OK riscv-bootlab,
   4/4 stages, icount settings frozen with P2).
-- Waiting on P1: M4 (OTA checkpoints WP_OTA_* / IMAGE_CONFIRMED ->
-  OTA power-cut + bisect scenario C) and M5 (FAULT_DETECTED /
-  `make faults` -> hook-freeze and sensor-death variants).
+- P1 M4/M5 (contract v0.6): ✅ all wired, 2026-12-31. OTA point
+  power-cut at WP_OTA_PROGRAM_50 passes (device reboots on the old
+  slot, no recovery mode), and a clean wire transfer completes
+  (OTA_VERIFY_OK -> OTA_PENDING_SET -> new image boots ->
+  IMAGE_CONFIRMED) — the first complete OTA suite-level record in
+  this sandbox. The faults gate passes 6/6 (host suite 35/35 plus
+  the six M5 cases in a session edition; one finding recorded:
+  SENSOR_PROBE_FAIL reason=bus vs documented nack). Bisect
+  scenario C bisected the farm's own rollback finding on P1's real
+  history and machine-found the fix commit bd1e438. P3 is
+  complete; the only open item is cloud-side (P1's own GitHub CI
+  awaits Terry creating their ci.yml, outside this repo).

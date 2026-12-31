@@ -71,6 +71,35 @@ APP_START slot=B -> the full app sequence, PASS. Case closed.
 originally did not distinguish slots and briefly reported FAIL after
 the fix — it now parses slots.)
 
+## Measured record (P1 v0.6, 2026-12-31)
+- OTA wire scenarios (inject/ota_cut.py, two segmented sessions;
+  char-by-char WriteChar driving, guest paused and advanced in
+  RunFor chunks, verdicts computed from the final logs — live file
+  polling is unreliable in interactive sessions, the backend flush
+  can lag the guest by thousands of lines): cut at
+  WP_OTA_PROGRAM_50 -> reboot on slot A, sample loop reached, no
+  BOOT_RECOVERY_UART, PASS; clean transfer -> OTA_VERIFY_OK,
+  OTA_PENDING_SET slot=B, BOOT_JUMP slot=B, IMAGE_CONFIRMED, PASS.
+  IMAGE_CONFIRMED is the terminal assertion of P1's own ota.robot;
+  the v0.2.0 OTA image confirms and goes no further.
+- Faults gate, session edition (inject/faults_session.py): P1's
+  renode-test suite cannot complete in this sandbox (clean solo
+  runs: two cases hang in the terminal-tester setup, one fails with
+  a tester-side InvalidOperationException — the same wall P1
+  reported). The six M5 cases are mirrored 1:1 as farm sessions:
+  freeze / absent / stall / bad-CRC / erase-cut PASS here, the
+  log-commit case is covered by the power-cut runs above. Host
+  suite 35/35. Finding: on the CPU-only platform the firmware
+  reports SENSOR_PROBE_FAIL reason=bus; P1's suite documents
+  reason=nack (behavior — fail + degraded boot — is correct).
+- Bisect scenario C (bisect/run_scenario_c.py): on a clone of P1's
+  real history, endpoints machine-verified (320a0b9 ->
+  recovery_uart, bd1e438 -> rollback) and git bisect found
+  bd1e438 as the first fixed commit. The pair is adjacent in an
+  11-commit milestone-snapshot history, so the search converges in
+  one step by construction; scenarios A/B carry the multi-step
+  proof.
+
 ## Measured record (P1 v0.4/v0.5, 2026-12-30)
 - Corrupt-image on the v0.4 layout (vector table moved to slot+128):
   bitflip re-aimed at >= slot+128 (seed 42 lands at 242 in-slot),

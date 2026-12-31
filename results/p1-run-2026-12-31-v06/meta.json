@@ -1,0 +1,55 @@
+{
+  "target": "p1-renode",
+  "build": {
+    "artefacts": {
+      "bootloader.elf": 32952,
+      "bootloader.bin": 2124,
+      "app_a.elf": 150900,
+      "app_a.bin": 15832,
+      "app_b.elf": 150900,
+      "app_b.bin": 15832,
+      "flash_image.bin": 1048576
+    },
+    "p1_results": {}
+  },
+  "host_tests": {
+    "tests": 35,
+    "failures": 0,
+    "errors": 0
+  },
+  "boot": {
+    "passed": true,
+    "log_ready": {
+      "gen": 1,
+      "recovered": 0,
+      "erase_count": 0
+    },
+    "markers_seen": [
+      "BOOT_START",
+      "BOOT_CONFIG",
+      "BOOT_JUMP",
+      "APP_START",
+      "SENSOR_PROBE_OK",
+      "LOG_READY",
+      "RTOS_START",
+      "SAMPLE_LOOP_START"
+    ],
+    "markers_expected": [
+      "BOOT_START",
+      "BOOT_CONFIG",
+      "BOOT_JUMP",
+      "APP_START",
+      "SENSOR_PROBE_OK",
+      "LOG_READY",
+      "RTOS_START",
+      "SAMPLE_LOOP_START"
+    ],
+    "markers_matched": 8,
+    "forbidden_seen": [],
+    "uart_log": "/home/hatch/workspace/hil-ci-farm/results/p1-run-2026-12-31-v06/uart.log",
+    "wall_seconds": 46.2,
+    "virtual_seconds": 10,
+    "timing_basis": "simulated (Renode virtual time)"
+  },
+  "verdict": "PASS"
+}

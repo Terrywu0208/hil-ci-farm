@@ -1,0 +1,49 @@
+python3 tests/host/run_tests.py build/host_tests build/test-results.xml
+tests/host/test_main.c:53:test_write_read_roundtrip:PASS
+tests/host/test_main.c:54:test_wraparound:PASS
+tests/host/test_main.c:55:test_full_drops_are_counted:PASS
+tests/host/test_main.c:56:test_read_empty:PASS
+tests/host/test_main.c:28:test_crc16_ccitt_check_value:PASS
+tests/host/test_main.c:29:test_crc32_check_value:PASS
+tests/host/test_main.c:30:test_crc_empty:PASS
+tests/host/test_main.c:57:test_encode_decode_roundtrip:PASS
+tests/host/test_main.c:58:test_decode_rejects_corrupt_crc:PASS
+tests/host/test_main.c:59:test_resync_skips_garbage:PASS
+tests/host/test_main.c:60:test_encode_rejects_oversize_payload:PASS
+tests/host/test_main.c:127:test_compensation_vectors:PASS
+tests/host/test_main.c:128:test_bus_error_propagates:PASS
+tests/host/test_main.c:129:test_partial_calib_read_fails_cleanly:PASS
+tests/host/test_main.c:130:test_bad_chip_id_rejected:PASS
+tests/host/test_main.c:55:test_stale_latches_at_threshold_and_clears:PASS
+tests/host/test_main.c:56:test_changing_values_never_stale:PASS
+tests/host/test_main.c:57:test_no_data_latches_and_recovers:PASS
+tests/host/test_main.c:58:test_jitter_percentiles:PASS
+tests/host/test_main.c:146:test_program_only_clears_bits:PASS
+tests/host/test_main.c:147:test_torn_budget_truncates:PASS
+tests/host/test_main.c:148:test_append_scan_roundtrip:PASS
+tests/host/test_main.c:149:test_torn_body_record_absent_log_intact:PASS
+tests/host/test_main.c:150:test_torn_commit_record_absent:PASS
+tests/host/test_main.c:151:test_sector_recycle:PASS
+tests/host/test_main.c:152:test_header_corruption_recycles:PASS
+tests/host/test_main.c:120:test_fresh_defaults:PASS
+tests/host/test_main.c:121:test_ping_pong_generations:PASS
+tests/host/test_main.c:122:test_crc_fallback_to_older_page:PASS
+tests/host/test_main.c:123:test_torn_save_keeps_previous_winner:PASS
+tests/host/test_main.c:124:test_boot_count_flow_persists:PASS
+tests/host/test_main.c:169:test_happy_path:PASS
+tests/host/test_main.c:170:test_bad_crc_never_boots:PASS
+tests/host/test_main.c:171:test_truncated_and_overflow:PASS
+tests/host/test_main.c:172:test_cut_matrix:PASS
+
+-----------------------
+35 Tests 0 Failures 0 Ignored 
+OK
+HOST_TESTS total=35 failures=0
+cp sim/platforms/stm32f746_nosd.repl /home/hatch/sim-tools/renode_1.16.1_portable/platforms/cpus/
+cp sim/platforms/f7_bme280.repl /home/hatch/sim-tools/renode_1.16.1_portable/platforms/boards/
+mkdir -p build/robot
+cd build/robot && /home/hatch/sim-tools/renode_1.16.1_portable/renode-test ../../tests/renode/faults.robot
+No module named 'psutil'
+Please install required dependencies with `pip install -r /home/hatch/sim-tools/renode_1.16.1_portable/tests/requirements.txt`
+make: *** [Makefile:131: faults] Error 1
+MAKE_FAULTS_EXIT=2

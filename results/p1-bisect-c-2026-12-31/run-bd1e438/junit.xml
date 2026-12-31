@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites><testsuite name="hil-farm-p1"><testcase classname="p1" name="damaged_image_not_executed" /><testcase classname="p1" name="fallback_engaged" /></testsuite></testsuites>
