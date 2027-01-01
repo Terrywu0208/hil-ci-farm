@@ -1,0 +1,7 @@
+{
+  "gate": "signed OTA (contract v0.7), Robot/terminal-tester harness",
+  "cases": [],
+  "renode_test_exit": -9,
+  "timing_basis": "simulated (Renode virtual time)",
+  "verdict": "FAIL"
+}

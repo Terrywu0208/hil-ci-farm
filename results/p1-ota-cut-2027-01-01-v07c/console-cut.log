@@ -1,0 +1,2351 @@
+10:34:36.7510 [INFO] Loaded monitor commands from: /home/hatch/sim-tools/renode_1.16.1_portable/scripts/monitor.py
+Renode, version 1.16.1 (d66b0c2a-202602160923)
+
+(monitor) include @sim/scripts/load.resc
+10:34:36.8820 [INFO] Including script(s): /home/hatch/workspace/drone-flight-recorder/sim/scripts/load.resc
+10:34:36.9249 [INFO] System bus created.
+10:34:39.2422 [INFO] sysbus: Loading block of 25448 bytes length at 0x8000000.
+10:34:39.2659 [INFO] sysbus: Loading block of 36 bytes length at 0x8006368.
+10:34:39.3408 [INFO] sysbus: Loading block of 1048576 bytes length at 0x8000000.
+(machine-0) sysbus.usart2 CreateFileBackend @/home/hatch/workspace/hil-ci-farm/results/p1-ota-cut-2027-01-01-v07c/uart-cut.log true
+(machine-0) start
+Starting emulation...
+10:34:39.7736 [INFO] cpu: Guessing VectorTableOffset value to be 0x8000000.
+10:34:39.7945 [INFO] cpu: Setting initial values: PC = 0x80059D5, SP = 0x20010000.
+10:34:39.7972 [INFO] machine-0: Machine started.
+(machine-0) 10:34:39.9443 [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [6-7] when writing value 0xC0. Tags: OT6 (0x1), OT7 (0x1).
+10:34:39.9448 [WARNING] i2c1: Unhandled write to offset 0x10. Unhandled bits: [0-1, 3-4, 6, 8, 10-13, 20-21] when writing value 0x303D5B. Tags: SCLL (0x5B), SCLH (0x3D), SCLDEL (0x3).
+10:34:39.9628 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:34:39.9776 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (3)
+10:34:39.9780 [WARNING] spi1.spiFlash: Transmission finished in the unexpected state: RecognizeOperation
+10:34:39.9781 [WARNING] spi1: Unhandled write to offset 0x4. Unhandled bits: [8-10, 12] when writing value 0x1700. Tags: RESERVED (0x17).
+10:34:39.9861 [WARNING] nvic: Trying to set the priority for interrupt 16 to 0xFF, but it should be maskable with 0xF0
+pause
+Pausing emulation...
+10:34:40.1349 [INFO] machine-0: Machine paused.
+(machine-0) sysbus.usart2 WriteChar 79
+(machine-0) sysbus.usart2 WriteChar 84
+(machine-0) sysbus.usart2 WriteChar 65
+(machine-0) sysbus.usart2 WriteChar 95
+(machine-0) sysbus.usart2 WriteChar 66
+(machine-0) sysbus.usart2 WriteChar 69
+(machine-0) sysbus.usart2 WriteChar 71
+(machine-0) sysbus.usart2 WriteChar 73
+(machine-0) sysbus.usart2 WriteChar 78
+(machine-0) sysbus.usart2 WriteChar 32
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 32
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 32
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:34:41.3140 [INFO] machine-0: Machine resumed.
+10:34:41.3752 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:34:41.4782 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (2)
+10:34:41.9805 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:34:42.4808 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:34:42.9811 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:34:43.4822 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+(machine-0) 10:34:43.8290 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (6)
+sysbu10:34:43.8297 [INFO] machine-0: Machine paused.
+s.usart2 WriteChar 68
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:34:45.9082 [INFO] machine-0: Machine resumed.
+10:34:45.9232 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:34:46.3302 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (8)
+10:34:46.8305 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (8)
+10:34:47.3308 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:34:47.8311 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:34:48.3315 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+(machine-0) 10:34:48.5130 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (4)
+emulation RunFor "00:10:34:48.5132 [INFO] machine-0: Machine paused.
+00:01"
+10:34:48.5278 [INFO] machine-0: Machine resumed.
+10:34:48.5387 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:34:49.0134 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:34:49.5141 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:34:50.0144 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:34:50.5147 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) emulation RunFor "00:00:01"
+10:34:50.9267 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:34:50.9268 [INFO] machine-0: Machine paused.
+10:34:50.9402 [INFO] machine-0: Machine resumed.
+10:34:50.9517 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:34:51.4269 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:34:51.9272 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:34:52.4275 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:34:52.9279 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:34:53.4282 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) 10:34:53.4429 [INFO] machine-0: Machine paused.
+sysbus.usart2 WriteChar 68
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:34:55.8846 [INFO] machine-0: Machine resumed.
+10:34:55.8998 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:34:56.4289 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:34:56.9293 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:34:57.4296 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:34:57.9299 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+(machine-0)10:34:58.4090 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+ emulat10:34:58.4092 [INFO] machine-0: Machine paused.
+ion RunFor "00:00:01"
+10:34:58.4246 [INFO] machine-0: Machine resumed.
+10:34:58.4347 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:34:58.9488 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:34:59.4638 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (7)
+10:34:59.9641 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:35:00.4645 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:00.9648 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) emulation RunFor "00:00:01"
+10:35:01.1697 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (4)
+10:35:01.1704 [INFO] machine-0: Machine paused.
+10:35:01.1833 [INFO] machine-0: Machine resumed.
+10:35:01.1933 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:01.6706 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:35:02.1708 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:02.6711 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:03.1714 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:35:03.6716 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) 10:35:03.7253 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+sysbus.usa10:35:03.7255 [INFO] machine-0: Machine paused.
+rt2 WriteChar 68
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:35:06.4251 [INFO] machine-0: Machine resumed.
+10:35:06.4409 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:06.7260 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (5)
+10:35:07.2280 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:07.7282 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:35:08.2285 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:08.7288 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (12)
+(machine-0)10:35:08.8862 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (3)
+ emul10:35:08.8864 [INFO] machine-0: Machine paused.
+ation RunFor "00:00:01"
+10:35:08.9018 [INFO] machine-0: Machine resumed.
+10:35:08.9117 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:09.3865 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:35:09.8868 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:10.3871 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:10.8874 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:11.3877 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) 10:35:11.4173 [INFO] machine-0: Machine paused.
+emulation RunFor "00:00:01"
+10:35:11.4339 [INFO] machine-0: Machine resumed.
+10:35:11.4453 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:11.8880 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (8)
+10:35:12.3884 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:12.8887 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:35:13.3889 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(ma10:35:13.8537 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+chin10:35:13.8538 [INFO] machine-0: Machine paused.
+e-0) sysbus.usart2 WriteChar 68
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:35:16.1488 [INFO] machine-0: Machine resumed.
+10:35:16.1647 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:16.3559 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (3)
+10:35:16.8561 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:17.3564 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:17.8567 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:35:18.3571 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+(machine-0) emulat10:35:18.7597 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (8)
+ion RunFor "00:10:35:18.7600 [INFO] machine-0: Machine paused.
+00:01"
+10:35:18.7735 [INFO] machine-0: Machine resumed.
+10:35:18.7846 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:19.2601 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (8)
+10:35:19.7604 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:20.2611 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:20.7615 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:21.2619 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+(machine-0) 10:35:21.2865 [INFO] machine-0: Machine paused.
+emulation RunFor "00:00:01"
+10:35:21.3005 [INFO] machine-0: Machine resumed.
+10:35:21.3106 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:21.7623 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:35:22.2635 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:22.8137 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (7)
+10:35:23.3141 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (7)
+10:35:23.8145 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) sysbus.usart2 WriteChar 68
+10:35:24.1526 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (6)
+10:35:24.1528 [INFO] machine-0: Machine paused.
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:35:26.4888 [INFO] machine-0: Machine resumed.
+10:35:26.5060 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:26.6531 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (3)
+10:35:27.1535 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:27.6538 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:35:28.1540 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:35:28.6545 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(mach10:35:28.9844 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (6)
+ine-0) emulation RunFor "00:00:01"
+10:35:28.9846 [INFO] machine-0: Machine paused.
+10:35:28.9995 [INFO] machine-0: Machine resumed.
+10:35:29.0101 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:29.4847 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:35:29.9850 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:35:30.4853 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:35:30.9855 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) 10:35:31.4119 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (8)
+emulation 10:35:31.4121 [INFO] machine-0: Machine paused.
+RunFor "00:00:01"
+10:35:31.4268 [INFO] machine-0: Machine resumed.
+10:35:31.4368 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:31.9124 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (5)
+10:35:32.4129 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:35:32.9133 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:35:33.4137 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:35:33.9140 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) s10:35:34.1802 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (5)
+ysb10:35:34.1803 [INFO] machine-0: Machine paused.
+us.usart2 WriteChar 68
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:35:36.8866 [INFO] machine-0: Machine resumed.
+10:35:36.9141 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:37.1810 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (4)
+10:35:37.6814 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:38.1817 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:38.6820 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:39.1823 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(mach10:35:39.4372 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (5)
+ine-0) 10:35:39.4374 [INFO] machine-0: Machine paused.
+emulation RunFor "00:00:01"
+10:35:39.4522 [INFO] machine-0: Machine resumed.
+10:35:39.4625 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:39.9376 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:35:40.4379 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:35:40.9387 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:41.4390 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) 10:35:41.8468 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+emulation RunFor "00:00:0110:35:41.8470 [INFO] machine-0: Machine paused.
+"
+10:35:41.8612 [INFO] machine-0: Machine resumed.
+10:35:41.8709 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:42.3471 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:42.8474 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:43.3477 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:35:43.8479 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+(mach10:35:44.2256 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (7)
+ine-10:35:44.2257 [INFO] machine-0: Machine paused.
+0) sysbus.usart2 WriteChar 68
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:35:46.9357 [INFO] machine-0: Machine resumed.
+10:35:46.9516 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:47.2262 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (4)
+10:35:47.7265 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (5)
+10:35:48.2268 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:35:48.7271 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:49.2275 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) 10:35:49.6897 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+emulation RunFor "00:00:01"
+10:35:49.6899 [INFO] machine-0: Machine paused.
+10:35:49.7042 [INFO] machine-0: Machine resumed.
+10:35:49.7144 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:50.1900 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:35:50.6904 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:35:51.1907 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:51.6910 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:52.1913 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+(machine-0) 10:35:52.2255 [INFO] machine-0: Machine paused.
+emulation RunFor "00:00:01"
+10:35:52.2399 [INFO] machine-0: Machine resumed.
+10:35:52.2530 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:52.6915 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (7)
+10:35:53.1918 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:53.6921 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:35:54.1925 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:35:54.6931 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+(machine-0) 10:35:54.7751 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (2)
+sysbus.usa10:35:54.7753 [INFO] machine-0: Machine paused.
+rt2 WriteChar 68
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:35:57.6827 [INFO] machine-0: Machine resumed.
+10:35:57.6974 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:57.7758 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:35:58.2761 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:35:58.7765 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:35:59.2769 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:35:59.7772 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+(10:35:59.9866 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (4)
+machine-0) 10:35:59.9868 [INFO] machine-0: Machine paused.
+emulation RunFor "00:00:01"
+10:36:00.0011 [INFO] machine-0: Machine resumed.
+10:36:00.0123 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:00.4869 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:00.9872 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:01.4876 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:01.9879 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) emulation RunFor "00:00:01"
+10:36:02.3989 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:02.3994 [INFO] machine-0: Machine paused.
+10:36:02.4124 [INFO] machine-0: Machine resumed.
+10:36:02.4240 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:02.8995 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:03.3998 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:03.9000 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:04.4003 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) 10:36:04.8497 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+sysbus.usart2 W10:36:04.8498 [INFO] machine-0: Machine paused.
+riteChar 68
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:36:07.0484 [INFO] machine-0: Machine resumed.
+10:36:07.0622 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:07.3504 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (6)
+10:36:07.8507 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:08.3509 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:08.8512 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:09.3514 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(10:36:09.4607 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (2)
+machine-0) 10:36:09.4608 [INFO] machine-0: Machine paused.
+emulation RunFor "00:00:01"
+10:36:09.4782 [INFO] machine-0: Machine resumed.
+10:36:09.4904 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:09.9609 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:10.4612 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (12)
+10:36:10.9614 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:11.4617 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+(machine-0) 10:36:11.8045 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (8)
+emulation RunFor "010:36:11.8048 [INFO] machine-0: Machine paused.
+0:00:01"
+10:36:11.8192 [INFO] machine-0: Machine resumed.
+10:36:11.8295 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:12.3049 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:12.8051 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:13.3054 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:13.8057 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+(machine-0) 10:36:14.1566 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (8)
+sysbus.usart2 WriteChar 68
+10:36:14.1567 [INFO] machine-0: Machine paused.
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:36:17.0104 [INFO] machine-0: Machine resumed.
+10:36:17.0222 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:17.1571 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (2)
+10:36:17.6574 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:18.1576 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:18.6580 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:19.1582 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (12)
+(machine-0) 10:36:19.2761 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (2)
+emulat10:36:19.2763 [INFO] machine-0: Machine paused.
+ion RunFor "00:00:01"
+10:36:19.2900 [INFO] machine-0: Machine resumed.
+10:36:19.3031 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:19.7764 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:20.2767 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:20.7769 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:21.2772 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+(machine-0) 10:36:21.7536 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+emula10:36:21.7537 [INFO] machine-0: Machine paused.
+tion RunFor "00:00:01"
+10:36:21.7667 [INFO] machine-0: Machine resumed.
+10:36:21.7764 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:22.2539 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:22.7556 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:23.2559 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:23.7561 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) 10:36:24.2445 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+sysbus.usart2 WriteChar 68
+10:36:24.2446 [INFO] machine-0: Machine paused.
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:36:26.7717 [INFO] machine-0: Machine resumed.
+10:36:26.7856 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:27.2461 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:27.7465 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:28.2467 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (12)
+10:36:28.7470 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+(machine-0) 10:36:29.0864 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (6)
+emulation RunFor "00:00:01"
+10:36:29.0866 [INFO] machine-0: Machine paused.
+10:36:29.1020 [INFO] machine-0: Machine resumed.
+10:36:29.1115 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:29.5867 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:30.0870 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:30.5873 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:31.0876 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+(machine-0) 10:36:31.3839 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (6)
+emulation RunFor "00:00:01"
+10:36:31.3842 [INFO] machine-0: Machine paused.
+10:36:31.3976 [INFO] machine-0: Machine resumed.
+10:36:31.4078 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:31.8843 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:32.3845 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:32.8848 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:33.3850 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) sysbus.usart2 WriteChar 68
+10:36:33.7762 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:33.7766 [INFO] machine-0: Machine paused.
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:36:36.4355 [INFO] machine-0: Machine resumed.
+10:36:36.4532 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:36.7782 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (6)
+10:36:37.2785 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:37.7788 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:38.2791 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (12)
+10:36:38.7795 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+(machine-0) 10:36:38.8980 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (2)
+emulat10:36:38.8981 [INFO] machine-0: Machine paused.
+ion RunFor "00:00:01"
+10:36:38.9131 [INFO] machine-0: Machine resumed.
+10:36:38.9238 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:39.3982 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:39.8985 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:40.3987 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:40.8990 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0)10:36:41.2292 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (7)
+ emulation RunFor "00:00:0110:36:41.2293 [INFO] machine-0: Machine paused.
+"
+10:36:41.2442 [INFO] machine-0: Machine resumed.
+10:36:41.2538 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:41.7295 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:42.2298 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:42.7301 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:43.2304 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) 10:36:43.6525 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+sysbus.10:36:43.6527 [INFO] machine-0: Machine paused.
+usart2 WriteChar 68
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 97
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:36:46.0015 [INFO] machine-0: Machine resumed.
+10:36:46.0134 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:46.1556 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (3)
+10:36:46.6559 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:47.1562 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (8)
+10:36:47.6564 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (8)
+10:36:48.1567 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:48.6570 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+(machine-0) 10:36:48.6683 [INFO] machine-0: Machine paused.
+emulation RunFor "00:00:01"
+10:36:48.6828 [INFO] machine-0: Machine resumed.
+10:36:48.6941 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:49.1573 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:49.6576 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:50.1579 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:50.6582 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(mach10:36:51.1395 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+ine-0) 10:36:51.1396 [INFO] machine-0: Machine paused.
+emulation RunFor "00:00:01"
+10:36:51.1538 [INFO] machine-0: Machine resumed.
+10:36:51.1663 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:51.6398 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:52.1400 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:36:52.6404 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:53.1406 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+(machine-0) 10:36:53.5638 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+sys10:36:53.5640 [INFO] machine-0: Machine paused.
+bus.usart2 WriteChar 68
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 50
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 100
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 53
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 54
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 51
+(machine-0) sysbus.usart2 WriteChar 56
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 99
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 102
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 48
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 101
+(machine-0) sysbus.usart2 WriteChar 57
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 98
+(machine-0) sysbus.usart2 WriteChar 55
+(machine-0) sysbus.usart2 WriteChar 49
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 52
+(machine-0) sysbus.usart2 WriteChar 10
+(machine-0) emulation RunFor "00:00:01"
+10:36:55.6851 [INFO] machine-0: Machine resumed.
+10:36:55.7001 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:56.0647 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (7)
+10:36:56.5650 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:57.0653 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:57.5655 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:58.0658 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+(machine-0) e10:36:58.1183 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+mulat10:36:58.1184 [INFO] machine-0: Machine paused.
+ion RunFor "00:00:01"
+10:36:58.1342 [INFO] machine-0: Machine resumed.
+10:36:58.1467 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:36:58.6186 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:36:59.1188 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:36:59.6191 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:37:00.1194 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+(machine-0) em10:37:00.4807 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (8)
+ulation RunFor "00:00:01"
+10:37:00.4808 [INFO] machine-0: Machine paused.
+10:37:00.4963 [INFO] machine-0: Machine resumed.
+10:37:00.5060 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:37:00.9810 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:37:01.4813 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:37:01.9815 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:37:02.4818 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+(machine-0) 10:37:02.8125 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (7)
+machine Reset
+10:37:02.8127 [INFO] machine-0: Machine paused.
+10:37:02.8387 [WARNING] spi1.spiFlash: Transmission finished in the unexpected state: RecognizeOperation
+10:37:02.8964 [INFO] sysbus: Loading block of 25448 bytes length at 0x8000000.
+10:37:02.8966 [INFO] sysbus: Loading block of 36 bytes length at 0x8006368.
+(machine-0) start
+Starting emulation...
+10:37:02.9114 [INFO] cpu: Guessing VectorTableOffset value to be 0x8000000.
+10:37:02.9115 [INFO] cpu: Setting initial values: PC = 0x80059D5, SP = 0x20010000.
+10:37:02.9117 [INFO] machine-0: Machine resumed.
+10:37:02.9558 [WARNING] gpioPortB: Unhandled write to offset 0x4. Unhandled bits: [6-7] when writing value 0xC0. Tags: OT6 (0x1), OT7 (0x1).
+10:37:02.9559 [WARNING] i2c1: Unhandled write to offset 0x10. Unhandled bits: [0-1, 3-4, 6, 8, 10-13, 20-21] when writing value 0x303D5B. Tags: SCLL (0x5B), SCLH (0x3D), SCLDEL (0x3).
+10:37:02.9573 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+10:37:02.9892 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (3)
+10:37:02.9893 [WARNING] spi1.spiFlash: Transmission finished in the unexpected state: RecognizeOperation
+10:37:02.9894 [WARNING] spi1: Unhandled write to offset 0x4. Unhandled bits: [8-10, 12] when writing value 0x1700. Tags: RESERVED (0x17).
+10:37:02.9921 [WARNING] nvic: Trying to set the priority for interrupt 16 to 0xFF, but it should be maskable with 0xF0
+(machine-0) emulation RunFor "00:00:01"
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) emulation RunFor "00:00:01"
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) emulation RunFor "00:00:01"
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) emulation RunFor "00:00:01"
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) emulation RunFor "00:00:01"
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) emulation RunFor "00:00:01"
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) emulation RunFor "00:00:01"
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) emulation RunFor "00:00:01"
+10:37:03.2410 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1).
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) emulation RunFor "00:00:01"
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) emulation RunFor "00:00:01"
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) emulation RunFor "00:00:01"
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) emulation RunFor "00:00:01"
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) emulation RunFor "00:00:01"
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) emulation RunFor "00:00:01"
+There was an error executing command 'emulation RunFor "00:00:01"'
+This action is not available when emulation is already started
+(machine-0) 10:37:03.4894 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (3)
+10:37:03.9896 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:37:04.4899 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (9)
+10:37:04.9902 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:37:05.4905 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (12)
+10:37:05.9907 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:37:06.4910 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (11)
+10:37:06.9912 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (10)
+10:37:07.4916 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (8)
+quit
+Renode is quitting
+10:37:07.6910 [WARNING] i2c1: Unhandled write to offset 0x1C. Unhandled bits: [4] when writing value 0x30. Tags: NACKCF (0x1). (4)
+10:37:07.6911 [INFO] machine-0: Machine paused.
+10:37:07.8302 [INFO] machine-0: Disposed.

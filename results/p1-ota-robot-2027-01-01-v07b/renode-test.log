@@ -1,0 +1,14 @@
+Preparing suites
+Starting suites
+Running suite on Renode pid 1726 using port 49152: /home/hatch/workspace/hil-ci-farm/inject/robot_ota/ota_signed.robot
++++++ Starting test 'ota_signed.Clean Signed Ota Confirms And Boots'
+!!!!! Test timed out after 1200.0s: ota_signed.Clean Signed Ota Confirms And Boots
+----- Skipped flushing emulation log and saving state due to the timeout, restarting Renode...
+Closing Renode pid 1726
+Renode pid 1726 closed
+----- ...done, running remaining tests on Renode pid 3410 using the same port 49152
++++++ Finished test 'ota_signed.Clean Signed Ota Confirms And Boots' in 1205.40 seconds with status [91mfailed[0m
+      ╔═
+      ║ Test timeout 20 minutes exceeded.
+      ╚═
++++++ Starting test 'ota_signed.Bad Crc Ota Is Rejected'
