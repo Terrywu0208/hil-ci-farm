@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("junit")
-    ap.add_argument("--title", default="HIL regression")
+    ap.add_argument("--title", default="SIL regression")
     args = ap.parse_args()
 
     root = ET.parse(args.junit).getroot()

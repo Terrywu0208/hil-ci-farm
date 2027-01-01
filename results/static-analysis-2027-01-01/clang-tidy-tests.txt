@@ -1,0 +1,378 @@
+[1/9] Processing file /home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c.
+27 warnings generated.
+[2/9] Processing file /home/hatch/workspace/drone-flight-recorder/tests/host/test_boot_config.c.
+36 warnings generated.
+[3/9] Processing file /home/hatch/workspace/drone-flight-recorder/tests/host/test_crc.c.
+40 warnings generated.
+[4/9] Processing file /home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c.
+50 warnings generated.
+[5/9] Processing file /home/hatch/workspace/drone-flight-recorder/tests/host/test_health_jitter.c.
+54 warnings generated.
+[6/9] Processing file /home/hatch/workspace/drone-flight-recorder/tests/host/test_main.c.
+58 warnings generated.
+[7/9] Processing file /home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c.
+70 warnings generated.
+[8/9] Processing file /home/hatch/workspace/drone-flight-recorder/tests/host/test_record.c.
+76 warnings generated.
+[9/9] Processing file /home/hatch/workspace/drone-flight-recorder/tests/host/test_ring_buffer.c.
+81 warnings generated.
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:20:39: warning: 2 adjacent parameters of 'fake_write_read' of similar type ('uint8_t') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   20 | static int fake_write_read(void *ctx, uint8_t addr, uint8_t reg, uint8_t *data, uint32_t len)
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:20:47: note: the first parameter in the range is 'addr'
+   20 | static int fake_write_read(void *ctx, uint8_t addr, uint8_t reg, uint8_t *data, uint32_t len)
+      |                                               ^~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:20:61: note: the last parameter in the range is 'reg'
+   20 | static int fake_write_read(void *ctx, uint8_t addr, uint8_t reg, uint8_t *data, uint32_t len)
+      |                                                             ^~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:26:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   26 |     memcpy(data, fake_regs + reg, len);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:26:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   26 |     memcpy(data, fake_regs + reg, len);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:31:67: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   31 | static void put_u16(uint8_t at, uint16_t v) { fake_regs[at] = v & 0xFF; fake_regs[at + 1] = v >> 8; }
+      |                                                                 ~ ^~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:31:98: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   31 | static void put_u16(uint8_t at, uint16_t v) { fake_regs[at] = v & 0xFF; fake_regs[at + 1] = v >> 8; }
+      |                                                                                               ~~ ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:36:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   36 |     memset(fake_regs, 0, sizeof fake_regs);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:36:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   36 |     memset(fake_regs, 0, sizeof fake_regs);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:44:23: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   44 |     fake_regs[0xE4] = (308 >> 4) & 0xFF;
+      |                       ^~~~~~~~~~ ~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:44:24: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   44 |     fake_regs[0xE4] = (308 >> 4) & 0xFF;
+      |                        ^~~ ~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:45:24: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   45 |     fake_regs[0xE5] = (308 & 0xF);
+      |                        ^~~ ~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:55:33: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   55 |     fake_regs[0xF7] = (adc_p >> 12) & 0xFF;
+      |                              ~~ ^~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:55:39: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   55 |     fake_regs[0xF7] = (adc_p >> 12) & 0xFF;
+      |                                     ~ ^~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:56:33: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   56 |     fake_regs[0xF8] = (adc_p >> 4) & 0xFF;
+      |                              ~~ ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:56:38: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   56 |     fake_regs[0xF8] = (adc_p >> 4) & 0xFF;
+      |                                    ~ ^~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:57:33: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   57 |     fake_regs[0xF9] = (adc_p << 4) & 0xFF;
+      |                              ~~ ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:57:38: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   57 |     fake_regs[0xF9] = (adc_p << 4) & 0xFF;
+      |                                    ~ ^~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:58:33: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   58 |     fake_regs[0xFA] = (adc_t >> 12) & 0xFF;
+      |                              ~~ ^~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:58:39: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   58 |     fake_regs[0xFA] = (adc_t >> 12) & 0xFF;
+      |                                     ~ ^~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:59:33: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   59 |     fake_regs[0xFB] = (adc_t >> 4) & 0xFF;
+      |                              ~~ ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:59:38: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   59 |     fake_regs[0xFB] = (adc_t >> 4) & 0xFF;
+      |                                    ~ ^~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:60:33: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   60 |     fake_regs[0xFC] = (adc_t << 4) & 0xFF;
+      |                              ~~ ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:60:38: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   60 |     fake_regs[0xFC] = (adc_t << 4) & 0xFF;
+      |                                    ~ ^~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:61:33: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   61 |     fake_regs[0xFD] = (adc_h >> 8) & 0xFF;
+      |                              ~~ ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:61:38: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   61 |     fake_regs[0xFD] = (adc_h >> 8) & 0xFF;
+      |                                    ~ ^~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_bme280.c:62:31: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   62 |     fake_regs[0xFE] = adc_h & 0xFF;
+      |                             ~ ^~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_boot_config.c:11:25: warning: 4 adjacent parameters of 'mk' of similar type ('uint8_t') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   11 | static boot_config_t mk(uint8_t active, uint8_t pending, uint8_t boot_count, uint8_t flags)
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_boot_config.c:11:33: note: the first parameter in the range is 'active'
+   11 | static boot_config_t mk(uint8_t active, uint8_t pending, uint8_t boot_count, uint8_t flags)
+      |                                 ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_boot_config.c:11:86: note: the last parameter in the range is 'flags'
+   11 | static boot_config_t mk(uint8_t active, uint8_t pending, uint8_t boot_count, uint8_t flags)
+      |                                                                                      ^~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_boot_config.c:14:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   14 |     memset(&c, 0, sizeof c);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_boot_config.c:14:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   14 |     memset(&c, 0, sizeof c);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_boot_config.c:62:50: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   62 |     s_flash[(CONFIG_B_ADDR - FLASH_BASE) + 8] ^= 0x01;
+      |                                               ~~ ^~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:17:20: warning: 2 adjacent parameters of 'mk' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   17 | static record_t mk(uint32_t seq, uint8_t len)
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:17:29: note: the first parameter in the range is 'seq'
+   17 | static record_t mk(uint32_t seq, uint8_t len)
+      |                             ^~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:17:42: note: the last parameter in the range is 'len'
+   17 | static record_t mk(uint32_t seq, uint8_t len)
+      |                                          ^~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:17:20: note: 
+   17 | static record_t mk(uint32_t seq, uint8_t len)
+      |                    ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:17:34: note: 'uint32_t' and 'uint8_t' may be implicitly converted: 'uint32_t' (as 'unsigned int') -> 'uint8_t' (as 'unsigned char'), 'uint8_t' (as 'unsigned char') -> 'uint32_t' (as 'unsigned int')
+   17 | static record_t mk(uint32_t seq, uint8_t len)
+      |                                  ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:97:5: warning: 2nd function call argument is an uninitialized value [clang-analyzer-core.CallAndMessage]
+   97 |     TEST_ASSERT_EQUAL(3, seqs[2]);             /* seq 2 is absent, 3 is present */
+      |     ^
+tests/host/unity/unity.h:393:100: note: expanded from macro 'TEST_ASSERT_EQUAL'
+  393 | #define TEST_ASSERT_EQUAL(expected, actual)                                                        UNITY_TEST_ASSERT_EQUAL_INT((expected), (actual), __LINE__, NULL)
+      |                                                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+tests/host/unity/unity_internals.h:897:98: note: expanded from macro 'UNITY_TEST_ASSERT_EQUAL_INT'
+  897 | #define UNITY_TEST_ASSERT_EQUAL_INT(expected, actual, line, message)                             UnityAssertEqualNumber((UNITY_INT)(expected), (UNITY_INT)(actual), (message), (UNITY_LINE_TYPE)(line), UNITY_DISPLAY_STYLE_INT)
+      |                                                                                                  ^                                             ~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:92:5: note: Assuming field 'recovered_dirty' is true
+   92 |     TEST_ASSERT_TRUE(flash_log_info()->recovered_dirty);
+      |     ^
+tests/host/unity/unity.h:137:125: note: expanded from macro 'TEST_ASSERT_TRUE'
+  137 | #define TEST_ASSERT_TRUE(condition)                                                                UNITY_TEST_ASSERT(       (condition), __LINE__, " Expected TRUE Was FALSE")
+      |                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+tests/host/unity/unity_internals.h:891:107: note: expanded from macro 'UNITY_TEST_ASSERT'
+  891 | #define UNITY_TEST_ASSERT(condition, line, message)                                              do { if (condition) { /* nothing*/ } else { UNITY_TEST_FAIL((line), (message)); } } while (0)
+      |                                                                                                           ^~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:92:5: note: Taking true branch
+   92 |     TEST_ASSERT_TRUE(flash_log_info()->recovered_dirty);
+      |     ^
+tests/host/unity/unity.h:137:100: note: expanded from macro 'TEST_ASSERT_TRUE'
+  137 | #define TEST_ASSERT_TRUE(condition)                                                                UNITY_TEST_ASSERT(       (condition), __LINE__, " Expected TRUE Was FALSE")
+      |                                                                                                    ^
+tests/host/unity/unity_internals.h:891:103: note: expanded from macro 'UNITY_TEST_ASSERT'
+  891 | #define UNITY_TEST_ASSERT(condition, line, message)                                              do { if (condition) { /* nothing*/ } else { UNITY_TEST_FAIL((line), (message)); } } while (0)
+      |                                                                                                       ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:92:5: note: Loop condition is false.  Exiting loop
+   92 |     TEST_ASSERT_TRUE(flash_log_info()->recovered_dirty);
+      |     ^
+tests/host/unity/unity.h:137:100: note: expanded from macro 'TEST_ASSERT_TRUE'
+  137 | #define TEST_ASSERT_TRUE(condition)                                                                UNITY_TEST_ASSERT(       (condition), __LINE__, " Expected TRUE Was FALSE")
+      |                                                                                                    ^
+tests/host/unity/unity_internals.h:891:98: note: expanded from macro 'UNITY_TEST_ASSERT'
+  891 | #define UNITY_TEST_ASSERT(condition, line, message)                                              do { if (condition) { /* nothing*/ } else { UNITY_TEST_FAIL((line), (message)); } } while (0)
+      |                                                                                                  ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:96:26: note: Calling 'drain_seqs'
+   96 |     TEST_ASSERT_EQUAL(3, drain_seqs(seqs, 4));
+      |                          ^
+tests/host/unity/unity.h:393:141: note: expanded from macro 'TEST_ASSERT_EQUAL'
+  393 | #define TEST_ASSERT_EQUAL(expected, actual)                                                        UNITY_TEST_ASSERT_EQUAL_INT((expected), (actual), __LINE__, NULL)
+      |                                                                                                                                             ^~~~~~
+tests/host/unity/unity_internals.h:897:156: note: expanded from macro 'UNITY_TEST_ASSERT_EQUAL_INT'
+  897 | #define UNITY_TEST_ASSERT_EQUAL_INT(expected, actual, line, message)                             UnityAssertEqualNumber((UNITY_INT)(expected), (UNITY_INT)(actual), (message), (UNITY_LINE_TYPE)(line), UNITY_DISPLAY_STYLE_INT)
+      |                                                                                                                                                            ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:34:12: note: Assuming the condition is false
+   34 |     while (flash_log_iter_next(&it, &r) && n < max) seqs[n++] = r.seq;
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:34:41: note: Left side of '&&' is false
+   34 |     while (flash_log_iter_next(&it, &r) && n < max) seqs[n++] = r.seq;
+      |                                         ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:96:26: note: Returning from 'drain_seqs'
+   96 |     TEST_ASSERT_EQUAL(3, drain_seqs(seqs, 4));
+      |                          ^
+tests/host/unity/unity.h:393:141: note: expanded from macro 'TEST_ASSERT_EQUAL'
+  393 | #define TEST_ASSERT_EQUAL(expected, actual)                                                        UNITY_TEST_ASSERT_EQUAL_INT((expected), (actual), __LINE__, NULL)
+      |                                                                                                                                             ^~~~~~
+tests/host/unity/unity_internals.h:897:156: note: expanded from macro 'UNITY_TEST_ASSERT_EQUAL_INT'
+  897 | #define UNITY_TEST_ASSERT_EQUAL_INT(expected, actual, line, message)                             UnityAssertEqualNumber((UNITY_INT)(expected), (UNITY_INT)(actual), (message), (UNITY_LINE_TYPE)(line), UNITY_DISPLAY_STYLE_INT)
+      |                                                                                                                                                            ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:97:5: note: 2nd function call argument is an uninitialized value
+   97 |     TEST_ASSERT_EQUAL(3, seqs[2]);             /* seq 2 is absent, 3 is present */
+      |     ^
+tests/host/unity/unity.h:393:100: note: expanded from macro 'TEST_ASSERT_EQUAL'
+  393 | #define TEST_ASSERT_EQUAL(expected, actual)                                                        UNITY_TEST_ASSERT_EQUAL_INT((expected), (actual), __LINE__, NULL)
+      |                                                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+tests/host/unity/unity_internals.h:897:98: note: expanded from macro 'UNITY_TEST_ASSERT_EQUAL_INT'
+  897 | #define UNITY_TEST_ASSERT_EQUAL_INT(expected, actual, line, message)                             UnityAssertEqualNumber((UNITY_INT)(expected), (UNITY_INT)(actual), (message), (UNITY_LINE_TYPE)(line), UNITY_DISPLAY_STYLE_INT)
+      |                                                                                                  ^                                             ~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:133:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+  133 |     memset(s_flash + (LOG_REGION_ADDR - FLASH_BASE), 0x55, 8);  /* garbage header */
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:133:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+  133 |     memset(s_flash + (LOG_REGION_ADDR - FLASH_BASE), 0x55, 8);  /* garbage header */
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:141:5: warning: 2nd function call argument is an uninitialized value [clang-analyzer-core.CallAndMessage]
+  141 |     TEST_ASSERT_EQUAL(1, seqs[0]);
+      |     ^
+tests/host/unity/unity.h:393:100: note: expanded from macro 'TEST_ASSERT_EQUAL'
+  393 | #define TEST_ASSERT_EQUAL(expected, actual)                                                        UNITY_TEST_ASSERT_EQUAL_INT((expected), (actual), __LINE__, NULL)
+      |                                                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+tests/host/unity/unity_internals.h:897:98: note: expanded from macro 'UNITY_TEST_ASSERT_EQUAL_INT'
+  897 | #define UNITY_TEST_ASSERT_EQUAL_INT(expected, actual, line, message)                             UnityAssertEqualNumber((UNITY_INT)(expected), (UNITY_INT)(actual), (message), (UNITY_LINE_TYPE)(line), UNITY_DISPLAY_STYLE_INT)
+      |                                                                                                  ^                                             ~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:135:5: note: Assuming field 'recovered_dirty' is true
+  135 |     TEST_ASSERT_TRUE(flash_log_info()->recovered_dirty);
+      |     ^
+tests/host/unity/unity.h:137:125: note: expanded from macro 'TEST_ASSERT_TRUE'
+  137 | #define TEST_ASSERT_TRUE(condition)                                                                UNITY_TEST_ASSERT(       (condition), __LINE__, " Expected TRUE Was FALSE")
+      |                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+tests/host/unity/unity_internals.h:891:107: note: expanded from macro 'UNITY_TEST_ASSERT'
+  891 | #define UNITY_TEST_ASSERT(condition, line, message)                                              do { if (condition) { /* nothing*/ } else { UNITY_TEST_FAIL((line), (message)); } } while (0)
+      |                                                                                                           ^~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:135:5: note: Taking true branch
+  135 |     TEST_ASSERT_TRUE(flash_log_info()->recovered_dirty);
+      |     ^
+tests/host/unity/unity.h:137:100: note: expanded from macro 'TEST_ASSERT_TRUE'
+  137 | #define TEST_ASSERT_TRUE(condition)                                                                UNITY_TEST_ASSERT(       (condition), __LINE__, " Expected TRUE Was FALSE")
+      |                                                                                                    ^
+tests/host/unity/unity_internals.h:891:103: note: expanded from macro 'UNITY_TEST_ASSERT'
+  891 | #define UNITY_TEST_ASSERT(condition, line, message)                                              do { if (condition) { /* nothing*/ } else { UNITY_TEST_FAIL((line), (message)); } } while (0)
+      |                                                                                                       ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:135:5: note: Loop condition is false.  Exiting loop
+  135 |     TEST_ASSERT_TRUE(flash_log_info()->recovered_dirty);
+      |     ^
+tests/host/unity/unity.h:137:100: note: expanded from macro 'TEST_ASSERT_TRUE'
+  137 | #define TEST_ASSERT_TRUE(condition)                                                                UNITY_TEST_ASSERT(       (condition), __LINE__, " Expected TRUE Was FALSE")
+      |                                                                                                    ^
+tests/host/unity/unity_internals.h:891:98: note: expanded from macro 'UNITY_TEST_ASSERT'
+  891 | #define UNITY_TEST_ASSERT(condition, line, message)                                              do { if (condition) { /* nothing*/ } else { UNITY_TEST_FAIL((line), (message)); } } while (0)
+      |                                                                                                  ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:140:26: note: Calling 'drain_seqs'
+  140 |     TEST_ASSERT_EQUAL(1, drain_seqs(seqs, 2));
+      |                          ^
+tests/host/unity/unity.h:393:141: note: expanded from macro 'TEST_ASSERT_EQUAL'
+  393 | #define TEST_ASSERT_EQUAL(expected, actual)                                                        UNITY_TEST_ASSERT_EQUAL_INT((expected), (actual), __LINE__, NULL)
+      |                                                                                                                                             ^~~~~~
+tests/host/unity/unity_internals.h:897:156: note: expanded from macro 'UNITY_TEST_ASSERT_EQUAL_INT'
+  897 | #define UNITY_TEST_ASSERT_EQUAL_INT(expected, actual, line, message)                             UnityAssertEqualNumber((UNITY_INT)(expected), (UNITY_INT)(actual), (message), (UNITY_LINE_TYPE)(line), UNITY_DISPLAY_STYLE_INT)
+      |                                                                                                                                                            ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:34:12: note: Assuming the condition is false
+   34 |     while (flash_log_iter_next(&it, &r) && n < max) seqs[n++] = r.seq;
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:34:41: note: Left side of '&&' is false
+   34 |     while (flash_log_iter_next(&it, &r) && n < max) seqs[n++] = r.seq;
+      |                                         ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:35:5: note: Returning without writing to '*seqs'
+   35 |     return n;
+      |     ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:140:26: note: Returning from 'drain_seqs'
+  140 |     TEST_ASSERT_EQUAL(1, drain_seqs(seqs, 2));
+      |                          ^
+tests/host/unity/unity.h:393:141: note: expanded from macro 'TEST_ASSERT_EQUAL'
+  393 | #define TEST_ASSERT_EQUAL(expected, actual)                                                        UNITY_TEST_ASSERT_EQUAL_INT((expected), (actual), __LINE__, NULL)
+      |                                                                                                                                             ^~~~~~
+tests/host/unity/unity_internals.h:897:156: note: expanded from macro 'UNITY_TEST_ASSERT_EQUAL_INT'
+  897 | #define UNITY_TEST_ASSERT_EQUAL_INT(expected, actual, line, message)                             UnityAssertEqualNumber((UNITY_INT)(expected), (UNITY_INT)(actual), (message), (UNITY_LINE_TYPE)(line), UNITY_DISPLAY_STYLE_INT)
+      |                                                                                                                                                            ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_flash.c:141:5: note: 2nd function call argument is an uninitialized value
+  141 |     TEST_ASSERT_EQUAL(1, seqs[0]);
+      |     ^
+tests/host/unity/unity.h:393:100: note: expanded from macro 'TEST_ASSERT_EQUAL'
+  393 | #define TEST_ASSERT_EQUAL(expected, actual)                                                        UNITY_TEST_ASSERT_EQUAL_INT((expected), (actual), __LINE__, NULL)
+      |                                                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+tests/host/unity/unity_internals.h:897:98: note: expanded from macro 'UNITY_TEST_ASSERT_EQUAL_INT'
+  897 | #define UNITY_TEST_ASSERT_EQUAL_INT(expected, actual, line, message)                             UnityAssertEqualNumber((UNITY_INT)(expected), (UNITY_INT)(actual), (message), (UNITY_LINE_TYPE)(line), UNITY_DISPLAY_STYLE_INT)
+      |                                                                                                  ^                                             ~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:28:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   28 |     memset(&c, 0, sizeof c);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:28:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   28 |     memset(&c, 0, sizeof c);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:34:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   34 |     memset(&h, 0, sizeof h);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:34:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   34 |     memset(&h, 0, sizeof h);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:37:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   37 |     memcpy(s_flash + (SLOT_A_ADDR - FLASH_BASE) + IMAGE_HEADER_SIZE, s_body, 512);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:37:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   37 |     memcpy(s_flash + (SLOT_A_ADDR - FLASH_BASE) + IMAGE_HEADER_SIZE, s_body, 512);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:38:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   38 |     memcpy(s_flash + (SLOT_A_ADDR - FLASH_BASE), &h, sizeof h);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:38:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   38 |     memcpy(s_flash + (SLOT_A_ADDR - FLASH_BASE), &h, sizeof h);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:115:26: warning: 3 adjacent parameters of 'run_cut_case' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters]
+  115 | static void run_cut_case(int stage, uint32_t at_byte, uint32_t chunk)
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:115:30: note: the first parameter in the range is 'stage'
+  115 | static void run_cut_case(int stage, uint32_t at_byte, uint32_t chunk)
+      |                              ^~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:115:64: note: the last parameter in the range is 'chunk'
+  115 | static void run_cut_case(int stage, uint32_t at_byte, uint32_t chunk)
+      |                                                                ^~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:115:26: note: 
+  115 | static void run_cut_case(int stage, uint32_t at_byte, uint32_t chunk)
+      |                          ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:115:37: note: 'int' and 'uint32_t' may be implicitly converted: 'int' -> 'uint32_t' (as 'unsigned int'), 'uint32_t' (as 'unsigned int') -> 'int'
+  115 | static void run_cut_case(int stage, uint32_t at_byte, uint32_t chunk)
+      |                                     ^
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:137:27: warning: Value stored to 'rc' is never read [clang-analyzer-deadcode.DeadStores]
+  137 |         if (rc == OTA_OK) rc = ota_core_finish(&o);
+      |                           ^    ~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ota.c:137:27: note: Value stored to 'rc' is never read
+  137 |         if (rc == OTA_OK) rc = ota_core_finish(&o);
+      |                           ^    ~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_record.c:27:15: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   27 |     buf[5] ^= 0xFF; /* flip a timestamp byte */
+      |            ~~ ^~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_record.c:37:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   37 |     memset(buf, 0x00, 10); /* garbage prefix that must not decode */
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_record.c:37:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   37 |     memset(buf, 0x00, 10); /* garbage prefix that must not decode */
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ring_buffer.c:38:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   38 |     memset(in, 0x5A, sizeof in);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/tests/host/test_ring_buffer.c:38:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   38 |     memset(in, 0x5A, sizeof in);
+      |     ^~~~~~
+firmware/drivers/flash_if/flash_if.h:23:26: warning: macro replacement list should be enclosed in parentheses [bugprone-macro-parentheses]
+   23 | #define FLASH_ERR_PARAM  -1   /* address/length outside the flash region */
+      |                          ^
+      |                          ( )
+firmware/drivers/flash_if/flash_if.h:24:26: warning: macro replacement list should be enclosed in parentheses [bugprone-macro-parentheses]
+   24 | #define FLASH_ERR_TORN   -2   /* program truncated by an injected power cut */
+      |                          ^
+      |                          ( )
+tests/host/unity/unity_internals.h:451:9: warning: initial values in enum '<unnamed>' are not consistent, consider explicit initialization of all, none or only the first enumerator [cert-int09-c]
+  451 | typedef enum
+      |         ^
+tests/host/unity/unity_internals.h:478:5: note: uninitialized enumerator 'UNITY_DISPLAY_STYLE_UNKNOWN' defined here
+  478 |     UNITY_DISPLAY_STYLE_UNKNOWN
+      |     ^
+tests/host/unity/unity_internals.h:481:9: warning: initial values in enum '<unnamed>' are not consistent, consider explicit initialization of all, none or only the first enumerator [cert-int09-c]
+  481 | typedef enum
+      |         ^
+  482 | {
+  483 |     UNITY_WITHIN           = 0x0,
+  484 |     UNITY_EQUAL_TO         = 0x1,
+  485 |     UNITY_GREATER_THAN     = 0x2,
+  486 |     UNITY_GREATER_OR_EQUAL = 0x2 + UNITY_EQUAL_TO,
+  487 |     UNITY_SMALLER_THAN     = 0x4,
+  488 |     UNITY_SMALLER_OR_EQUAL = 0x4 + UNITY_EQUAL_TO,
+  489 |     UNITY_NOT_EQUAL        = 0x0,
+  490 |     UNITY_UNKNOWN
+      |                  
+      |                   = 1
+tests/host/unity/unity_internals.h:490:5: note: uninitialized enumerator 'UNITY_UNKNOWN' defined here
+  490 |     UNITY_UNKNOWN
+      |     ^
+tests/host/unity/unity_internals.h:894:118: warning: macro argument should be enclosed in parentheses [bugprone-macro-parentheses]
+  894 | #define UNITY_TEST_ASSERT_EMPTY(pointer, line, message)                                          UNITY_TEST_ASSERT(((pointer[0]) == 0),  (line), (message))
+      |                                                                                                                      ^      
+      |                                                                                                                      (      )
+tests/host/unity/unity_internals.h:895:118: warning: macro argument should be enclosed in parentheses [bugprone-macro-parentheses]
+  895 | #define UNITY_TEST_ASSERT_NOT_EMPTY(pointer, line, message)                                      UNITY_TEST_ASSERT(((pointer[0]) != 0),  (line), (message))
+      |                                                                                                                      ^      
+      |                                                                                                                      (      )

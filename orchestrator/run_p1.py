@@ -42,6 +42,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     target = P1RenodeTarget(args.p1_repo, args.renode_dir)
     cases, meta = [], {"target": target.name}
+    import time
+    t0 = time.monotonic()
 
     build = target.build()
     meta["build"] = build
@@ -59,6 +61,10 @@ def main():
                   f"seen={boot['markers_seen']} forbidden={boot['forbidden_seen']}"))
 
     meta["verdict"] = "PASS" if all(ok for _, ok, _ in cases) else "FAIL"
+    # Farm metric (added 2027-01-01): every run carries its own wall
+    # time so suite-runtime reporting never has to be reconstructed
+    # from logs after the fact.
+    meta["wall_seconds"] = round(time.monotonic() - t0, 1)
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
     junit_write(out / "junit.xml", cases)
     print(json.dumps({"verdict": meta["verdict"], "out": str(out),

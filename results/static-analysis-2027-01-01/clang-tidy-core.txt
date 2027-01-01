@@ -1,0 +1,281 @@
+[1/10] Processing file /home/hatch/workspace/drone-flight-recorder/firmware/core/boot_config.c.
+3 warnings generated.
+[2/10] Processing file /home/hatch/workspace/drone-flight-recorder/firmware/core/crc.c.
+10 warnings generated.
+[3/10] Processing file /home/hatch/workspace/drone-flight-recorder/firmware/core/flash_log.c.
+15 warnings generated.
+[4/10] Processing file /home/hatch/workspace/drone-flight-recorder/firmware/core/health.c.
+15 warnings generated.
+[5/10] Processing file /home/hatch/workspace/drone-flight-recorder/firmware/core/jitter.c.
+16 warnings generated.
+[6/10] Processing file /home/hatch/workspace/drone-flight-recorder/firmware/core/ota_core.c.
+23 warnings generated.
+[7/10] Processing file /home/hatch/workspace/drone-flight-recorder/firmware/core/record.c.
+35 warnings generated.
+[8/10] Processing file /home/hatch/workspace/drone-flight-recorder/firmware/core/ring_buffer.c.
+35 warnings generated.
+[9/10] Processing file /home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c.
+56 warnings generated.
+[10/10] Processing file /home/hatch/workspace/drone-flight-recorder/firmware/drivers/flash_if/flash_if.c.
+62 warnings generated.
+/home/hatch/workspace/drone-flight-recorder/firmware/core/boot_config.c:29:9: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   29 |         memset(&st->page, 0, sizeof st->page);
+      |         ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/boot_config.c:29:9: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   29 |         memset(&st->page, 0, sizeof st->page);
+      |         ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/crc.c:7:16: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+    7 |         crc ^= (uint16_t)data[i] << 8;
+      |             ~~ ^~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/crc.c:7:37: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+    7 |         crc ^= (uint16_t)data[i] << 8;
+      |                                  ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/core/crc.c:9:48: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+    9 |             crc = (crc & 0x8000u) ? (uint16_t)((crc << 1) ^ 0x1021u)
+      |                                                ^~~~~~~~~~ ~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/crc.c:9:56: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+    9 |             crc = (crc & 0x8000u) ? (uint16_t)((crc << 1) ^ 0x1021u)
+      |                                                     ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/core/crc.c:10:55: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   10 |                                   : (uint16_t)(crc << 1);
+      |                                                    ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/core/crc.c:20:40: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   20 |             crc = (crc & 1u) ? (crc >> 1) ^ 0xEDB88320u : (crc >> 1);
+      |                                     ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/core/crc.c:20:67: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   20 |             crc = (crc & 1u) ? (crc >> 1) ^ 0xEDB88320u : (crc >> 1);
+      |                                                                ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/core/flash_log.c:62:25: warning: 2 adjacent parameters of 'write_header' of similar type ('uint32_t') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   62 | static int write_header(uint32_t gen, uint32_t ec)
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/flash_log.c:62:34: note: the first parameter in the range is 'gen'
+   62 | static int write_header(uint32_t gen, uint32_t ec)
+      |                                  ^~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/flash_log.c:62:48: note: the last parameter in the range is 'ec'
+   62 | static int write_header(uint32_t gen, uint32_t ec)
+      |                                                ^~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/flash_log.c:83:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   83 |     memset(&s_info, 0, sizeof s_info);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/flash_log.c:83:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   83 |     memset(&s_info, 0, sizeof s_info);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/flash_log.c:131:60: warning: Value stored to 'off' is never read [clang-analyzer-deadcode.DeadStores]
+  131 |                 if (all_ff && tail_erased(p)) { found = 0; off = p; last_end = p; break; }
+      |                                                            ^     ~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/flash_log.c:131:60: note: Value stored to 'off' is never read
+  131 |                 if (all_ff && tail_erased(p)) { found = 0; off = p; last_end = p; break; }
+      |                                                            ^     ~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/jitter.c:18:20: warning: 2 adjacent parameters of 'cmp_u32' of similar type ('const void *') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   18 | static int cmp_u32(const void *a, const void *b)
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/jitter.c:18:32: note: the first parameter in the range is 'a'
+   18 | static int cmp_u32(const void *a, const void *b)
+      |                                ^
+/home/hatch/workspace/drone-flight-recorder/firmware/core/jitter.c:18:47: note: the last parameter in the range is 'b'
+   18 | static int cmp_u32(const void *a, const void *b)
+      |                                               ^
+/home/hatch/workspace/drone-flight-recorder/firmware/core/ota_core.c:19:35: warning: 4 adjacent parameters of 'ota_core_begin' of similar type ('uint32_t') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   19 | int ota_core_begin(ota_core_t *o, uint32_t body_len, uint32_t body_crc32,
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   20 |                    uint32_t version, uint32_t build_id)
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/ota_core.c:19:44: note: the first parameter in the range is 'body_len'
+   19 | int ota_core_begin(ota_core_t *o, uint32_t body_len, uint32_t body_crc32,
+      |                                            ^~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/ota_core.c:20:47: note: the last parameter in the range is 'build_id'
+   20 |                    uint32_t version, uint32_t build_id)
+      |                                               ^~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/ota_core.c:26:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   26 |     memset(o, 0, sizeof *o);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/ota_core.c:26:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   26 |     memset(o, 0, sizeof *o);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/ota_core.c:51:72: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   51 |         if (o->offset >= threshold && !(o->quartiles & (uint8_t)(1u << q))) {
+      |                                                                     ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/core/ota_core.c:52:45: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   52 |             o->quartiles |= (uint8_t)(1u << q);
+      |                                          ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/core/ota_core.c:81:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   81 |     memset(&h, 0, sizeof h);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/ota_core.c:81:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   81 |     memset(&h, 0, sizeof h);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:7:46: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+    7 |     p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8);
+      |                                           ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:8:27: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+    8 |     p[2] = (uint8_t)(v >> 16); p[3] = (uint8_t)(v >> 24);
+      |                        ~~ ^~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:8:54: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+    8 |     p[2] = (uint8_t)(v >> 16); p[3] = (uint8_t)(v >> 24);
+      |                                                   ~~ ^~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:12:48: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   12 |     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) |
+      |                                             ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:13:31: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   13 |            ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+      |                            ~~ ^~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:13:56: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   13 |            ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+      |                                                     ~~ ^~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:23:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   23 |     memcpy(out + RECORD_HEADER_SIZE, rec->payload, rec->length);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:23:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   23 |     memcpy(out + RECORD_HEADER_SIZE, rec->payload, rec->length);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:27:39: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   27 |     out[total + 1] = (uint8_t)(crc >> 8);
+      |                                    ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:39:47: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   39 |     uint16_t got = (uint16_t)buf[total - 2] | ((uint16_t)buf[total - 1] << 8);
+      |                                             ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:39:76: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   39 |     uint16_t got = (uint16_t)buf[total - 2] | ((uint16_t)buf[total - 1] << 8);
+      |                                                                         ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:45:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   45 |     memcpy(rec->payload, buf + RECORD_HEADER_SIZE, len);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:45:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   45 |     memcpy(rec->payload, buf + RECORD_HEADER_SIZE, len);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:49:40: warning: 2 adjacent parameters of 'record_resync' of similar type ('size_t') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   49 | long record_resync(const uint8_t *buf, size_t avail, size_t start)
+      |                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:49:47: note: the first parameter in the range is 'avail'
+   49 | long record_resync(const uint8_t *buf, size_t avail, size_t start)
+      |                                               ^~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/core/record.c:49:61: note: the last parameter in the range is 'start'
+   49 | long record_resync(const uint8_t *buf, size_t avail, size_t start)
+      |                                                             ^~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:9:69: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+    9 | static uint16_t get_u16(const uint8_t *p) { return (uint16_t)p[0] | ((uint16_t)p[1] << 8); }
+      |                                                                   ~ ^~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:9:88: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+    9 | static uint16_t get_u16(const uint8_t *p) { return (uint16_t)p[0] | ((uint16_t)p[1] << 8); }
+      |                                                                                     ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:45:27: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   45 |     k->dig_h4 = (int16_t)(((uint16_t)c2[3] << 4) | (c2[4] & 0x0F));
+      |                           ^~~~~~~~~~~~~~~~~~~~~~ ~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:45:47: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   45 |     k->dig_h4 = (int16_t)(((uint16_t)c2[3] << 4) | (c2[4] & 0x0F));
+      |                                            ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:45:61: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   45 |     k->dig_h4 = (int16_t)(((uint16_t)c2[3] << 4) | (c2[4] & 0x0F));
+      |                                                           ~ ^~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:46:9: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   46 |     if (k->dig_h4 & 0x800) k->dig_h4 = (int16_t)(k->dig_h4 - 0x1000);
+      |         ^~~~~~~~~ ~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:47:27: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   47 |     k->dig_h5 = (int16_t)(((uint16_t)c2[5] << 4) | (c2[4] >> 4));
+      |                           ^~~~~~~~~~~~~~~~~~~~~~ ~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:47:47: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   47 |     k->dig_h5 = (int16_t)(((uint16_t)c2[5] << 4) | (c2[4] >> 4));
+      |                                            ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:47:62: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   47 |     k->dig_h5 = (int16_t)(((uint16_t)c2[5] << 4) | (c2[4] >> 4));
+      |                                                           ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:48:9: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+   48 |     if (k->dig_h5 & 0x800) k->dig_h5 = (int16_t)(k->dig_h5 - 0x1000);
+      |         ^~~~~~~~~ ~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:76:59: warning: 2 adjacent parameters of 'compensate_press' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   76 | static uint32_t compensate_press(const bme280_calib_t *k, int32_t t_fine, uint32_t adc_p)
+      |                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:76:67: note: the first parameter in the range is 't_fine'
+   76 | static uint32_t compensate_press(const bme280_calib_t *k, int32_t t_fine, uint32_t adc_p)
+      |                                                                   ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:76:84: note: the last parameter in the range is 'adc_p'
+   76 | static uint32_t compensate_press(const bme280_calib_t *k, int32_t t_fine, uint32_t adc_p)
+      |                                                                                    ^~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:76:59: note: 
+   76 | static uint32_t compensate_press(const bme280_calib_t *k, int32_t t_fine, uint32_t adc_p)
+      |                                                           ^
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:76:75: note: 'int32_t' and 'uint32_t' may be implicitly converted: 'int32_t' (as 'int') -> 'uint32_t' (as 'unsigned int'), 'uint32_t' (as 'unsigned int') -> 'int32_t' (as 'int')
+   76 | static uint32_t compensate_press(const bme280_calib_t *k, int32_t t_fine, uint32_t adc_p)
+      |                                                                           ^
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:97:57: warning: 2 adjacent parameters of 'compensate_hum' of convertible types are easily swapped by mistake [bugprone-easily-swappable-parameters]
+   97 | static uint32_t compensate_hum(const bme280_calib_t *k, int32_t t_fine, uint32_t adc_h)
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:97:65: note: the first parameter in the range is 't_fine'
+   97 | static uint32_t compensate_hum(const bme280_calib_t *k, int32_t t_fine, uint32_t adc_h)
+      |                                                                 ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:97:82: note: the last parameter in the range is 'adc_h'
+   97 | static uint32_t compensate_hum(const bme280_calib_t *k, int32_t t_fine, uint32_t adc_h)
+      |                                                                                  ^~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:97:57: note: 
+   97 | static uint32_t compensate_hum(const bme280_calib_t *k, int32_t t_fine, uint32_t adc_h)
+      |                                                         ^
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:97:73: note: 'int32_t' and 'uint32_t' may be implicitly converted: 'int32_t' (as 'int') -> 'uint32_t' (as 'unsigned int'), 'uint32_t' (as 'unsigned int') -> 'int32_t' (as 'int')
+   97 | static uint32_t compensate_hum(const bme280_calib_t *k, int32_t t_fine, uint32_t adc_h)
+      |                                                                         ^
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:130:35: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  130 |     *adc_p = ((uint32_t)raw[0] << 12) | ((uint32_t)raw[1] << 4) | (raw[2] >> 4);
+      |                                ~~ ^~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:130:62: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  130 |     *adc_p = ((uint32_t)raw[0] << 12) | ((uint32_t)raw[1] << 4) | (raw[2] >> 4);
+      |                                                           ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:130:67: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  130 |     *adc_p = ((uint32_t)raw[0] << 12) | ((uint32_t)raw[1] << 4) | (raw[2] >> 4);
+      |                                                                 ~ ^~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:130:78: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  130 |     *adc_p = ((uint32_t)raw[0] << 12) | ((uint32_t)raw[1] << 4) | (raw[2] >> 4);
+      |                                                                           ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:131:35: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  131 |     *adc_t = ((uint32_t)raw[3] << 12) | ((uint32_t)raw[4] << 4) | (raw[5] >> 4);
+      |                                ~~ ^~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:131:62: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  131 |     *adc_t = ((uint32_t)raw[3] << 12) | ((uint32_t)raw[4] << 4) | (raw[5] >> 4);
+      |                                                           ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:131:67: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  131 |     *adc_t = ((uint32_t)raw[3] << 12) | ((uint32_t)raw[4] << 4) | (raw[5] >> 4);
+      |                                                                 ~ ^~~~~~~~~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:131:78: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  131 |     *adc_t = ((uint32_t)raw[3] << 12) | ((uint32_t)raw[4] << 4) | (raw[5] >> 4);
+      |                                                                           ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/bme280/bme280.c:132:35: warning: use of a signed integer operand with a binary bitwise operator [bugprone-signed-bitwise]
+  132 |     *adc_h = ((uint32_t)raw[6] << 8) | raw[7];
+      |                                ~~ ^
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/flash_if/flash_if.c:20:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   20 |     memset(s_base, 0xFF, 0x100000);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/flash_if/flash_if.c:20:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   20 |     memset(s_base, 0xFF, 0x100000);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/flash_if/flash_if.c:21:5: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   21 |     memset(s_erase_count, 0, sizeof s_erase_count);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/flash_if/flash_if.c:21:5: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   21 |     memset(s_erase_count, 0, sizeof s_erase_count);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/flash_if/flash_if.c:46:5: warning: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   46 |     memcpy(buf, s_base + (addr - FLASH_BASE), len);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/flash_if/flash_if.c:46:5: note: Call to function 'memcpy' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memcpy_s' in case of C11
+   46 |     memcpy(buf, s_base + (addr - FLASH_BASE), len);
+      |     ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/flash_if/flash_if.c:72:13: warning: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11 [clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling]
+   72 |             memset(s_base + k_sector_off[s], 0xFF, k_sector_off[s + 1] - k_sector_off[s]);
+      |             ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/flash_if/flash_if.c:72:13: note: Call to function 'memset' is insecure as it does not provide security checks introduced in the C11 standard. Replace with analogous functions that support length arguments or provides boundary checks such as 'memset_s' in case of C11
+   72 |             memset(s_base + k_sector_off[s], 0xFF, k_sector_off[s + 1] - k_sector_off[s]);
+      |             ^~~~~~
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/flash_if/flash_if.h:23:26: warning: macro replacement list should be enclosed in parentheses [bugprone-macro-parentheses]
+   23 | #define FLASH_ERR_PARAM  -1   /* address/length outside the flash region */
+      |                          ^
+      |                          ( )
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/flash_if/flash_if.h:24:26: warning: macro replacement list should be enclosed in parentheses [bugprone-macro-parentheses]
+   24 | #define FLASH_ERR_TORN   -2   /* program truncated by an injected power cut */
+      |                          ^
+      |                          ( )
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/flash_if/flash_if.h:23:26: warning: macro replacement list should be enclosed in parentheses [bugprone-macro-parentheses]
+   23 | #define FLASH_ERR_PARAM  -1   /* address/length outside the flash region */
+      |                          ^
+      |                          ( )
+/home/hatch/workspace/drone-flight-recorder/firmware/drivers/flash_if/flash_if.h:24:26: warning: macro replacement list should be enclosed in parentheses [bugprone-macro-parentheses]
+   24 | #define FLASH_ERR_TORN   -2   /* program truncated by an injected power cut */
+      |                          ^
+      |                          ( )

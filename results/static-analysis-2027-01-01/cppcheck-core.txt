@@ -1,0 +1,105 @@
+firmware/core/flash_log.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+firmware/core/flash_log.c:135:13: style: Variable 'off' is reassigned a value before the old one has been used. [redundantAssignment]
+        off = found;
+            ^
+firmware/core/flash_log.c:131:64: note: off is assigned
+                if (all_ff && tail_erased(p)) { found = 0; off = p; last_end = p; break; }
+                                                               ^
+firmware/core/flash_log.c:135:13: note: off is overwritten
+        off = found;
+            ^
+firmware/core/jitter.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+firmware/core/ota_core.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+firmware/core/flash_log.c:81:0: style: The function 'flash_log_init' is never used. [unusedFunction]
+int flash_log_init(void)
+^
+firmware/core/flash_log.c:145:0: style: The function 'flash_log_info' is never used. [unusedFunction]
+const flash_log_info_t *flash_log_info(void)
+^
+firmware/core/flash_log.c:150:0: style: The function 'flash_log_set_marker_hook' is never used. [unusedFunction]
+void flash_log_set_marker_hook(void (*hook)(const char *name, uint32_t done, uint32_t total))
+^
+firmware/core/flash_log.c:155:0: style: The function 'flash_log_append' is never used. [unusedFunction]
+int flash_log_append(const record_t *rec)
+^
+firmware/core/flash_log.c:190:0: style: The function 'flash_log_iter_begin' is never used. [unusedFunction]
+void flash_log_iter_begin(flash_log_iter_t *it)
+^
+firmware/core/flash_log.c:195:0: style: The function 'flash_log_iter_next' is never used. [unusedFunction]
+int flash_log_iter_next(flash_log_iter_t *it, record_t *rec)
+^
+firmware/core/health.c:3:0: style: The function 'health_init' is never used. [unusedFunction]
+void health_init(health_t *h)
+^
+firmware/core/health.c:10:0: style: The function 'health_sensor_feed' is never used. [unusedFunction]
+void health_sensor_feed(health_t *h, bool ok, uint32_t raw_key)
+^
+firmware/core/health.h:34:0: style: The function 'health_fault' is never used. [unusedFunction]
+static inline bool health_fault(const health_t *h) { return h->stale || h->no_data; }
+^
+firmware/core/jitter.c:4:0: style: The function 'jitter_init' is never used. [unusedFunction]
+void jitter_init(jitter_t *j, uint32_t *storage, uint32_t capacity)
+^
+firmware/core/jitter.c:10:0: style: The function 'jitter_add' is never used. [unusedFunction]
+void jitter_add(jitter_t *j, uint32_t value_us)
+^
+firmware/core/jitter.c:24:0: style: The function 'jitter_percentile' is never used. [unusedFunction]
+uint32_t jitter_percentile(jitter_t *j, uint32_t *scratch, unsigned pct)
+^
+firmware/core/ota_core.c:9:0: style: The function 'ota_core_set_marker_hook' is never used. [unusedFunction]
+void ota_core_set_marker_hook(ota_marker_fn fn) { s_hook = fn; }
+^
+firmware/core/ota_core.c:19:0: style: The function 'ota_core_begin' is never used. [unusedFunction]
+int ota_core_begin(ota_core_t *o, uint32_t body_len, uint32_t body_crc32,
+^
+firmware/core/ota_core.c:39:0: style: The function 'ota_core_write' is never used. [unusedFunction]
+int ota_core_write(ota_core_t *o, const uint8_t *data, uint32_t len)
+^
+firmware/core/ota_core.c:59:0: style: The function 'ota_core_finish' is never used. [unusedFunction]
+int ota_core_finish(ota_core_t *o)
+^
+firmware/core/ota_core.c:103:0: style: The function 'ota_core_abort' is never used. [unusedFunction]
+void ota_core_abort(ota_core_t *o)
+^
+firmware/core/record.c:49:0: style: The function 'record_resync' is never used. [unusedFunction]
+long record_resync(const uint8_t *buf, size_t avail, size_t start)
+^
+firmware/core/ring_buffer.c:3:0: style: The function 'ring_buffer_init' is never used. [unusedFunction]
+void ring_buffer_init(ring_buffer_t *rb, uint8_t *storage, uint32_t capacity)
+^
+firmware/core/ring_buffer.c:17:0: style: The function 'ring_buffer_free' is never used. [unusedFunction]
+uint32_t ring_buffer_free(const ring_buffer_t *rb)
+^
+firmware/core/ring_buffer.c:22:0: style: The function 'ring_buffer_write' is never used. [unusedFunction]
+uint32_t ring_buffer_write(ring_buffer_t *rb, const uint8_t *data, uint32_t len)
+^
+firmware/core/ring_buffer.c:38:0: style: The function 'ring_buffer_read' is never used. [unusedFunction]
+uint32_t ring_buffer_read(ring_buffer_t *rb, uint8_t *data, uint32_t len)
+^
+firmware/core/ring_buffer.c:50:0: style: The function 'ring_buffer_dropped' is never used. [unusedFunction]
+uint32_t ring_buffer_dropped(const ring_buffer_t *rb)
+^
+firmware/drivers/bme280/bme280.c:12:0: style: The function 'bme280_init' is never used. [unusedFunction]
+int bme280_init(bme280_t *dev, const bme280_bus_t *bus)
+^
+firmware/drivers/bme280/bme280.c:116:0: style: The function 'bme280_compensate' is never used. [unusedFunction]
+void bme280_compensate(const bme280_calib_t *calib, uint32_t adc_p,
+^
+firmware/drivers/bme280/bme280.c:136:0: style: The function 'bme280_read' is never used. [unusedFunction]
+int bme280_read(bme280_t *dev, bme280_reading_t *out)
+^
+firmware/drivers/flash_if/flash_if.c:17:0: style: The function 'flash_if_host_bind' is never used. [unusedFunction]
+void flash_if_host_bind(uint8_t *backing_1mb)
+^
+firmware/drivers/flash_if/flash_if.c:79:0: style: The function 'flash_if_sector_erase_count' is never used. [unusedFunction]
+uint32_t flash_if_sector_erase_count(uint32_t sector_index)
+^
+firmware/drivers/flash_if/flash_if.c:84:0: style: The function 'flash_if_fault_torn_after' is never used. [unusedFunction]
+void flash_if_fault_torn_after(int32_t budget)
+^

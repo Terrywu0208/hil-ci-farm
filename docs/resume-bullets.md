@@ -4,7 +4,7 @@ Every number below was measured by a farm run in `results/`; the
 timing basis is simulated (Renode virtual time / QEMU icount) and a
 bullet that uses a number must keep that label.
 
-- Built a hardware-in-the-loop CI farm (GitHub Actions + Renode +
+- Built a simulation-based (SIL) CI farm (GitHub Actions + Renode +
   QEMU) that boots real firmware images on every change and reports
   a pass/fail verdict from UART stage markers — P1 boot gate green
   in cloud CI (hil-sim run #16, 4/4 jobs).
@@ -38,6 +38,13 @@ bullet that uses a number must keep that label.
   vendor test runner proved unable to complete in the sandbox, and
   bisected a real regression on the firmware project's own git
   history, machine-locating the fix commit.
+- Added a static-analysis and sanitizer gate over the firmware's
+  host-compilable units (cppcheck, clang-tidy, ASan/UBSan in CI):
+  138 findings triaged on the first run — 0 errors, one true minor
+  defect (a dead store, confirmed by two tools and reported to the
+  firmware project), the rest documented false positives, scope
+  artifacts, or advisory style; the sanitizer suite passes 35/35
+  with zero reports.
 - Wrote the farm's only Rust component, a std-only UART log
   analyzer (cross-run median/MAD stage outliers, stage-sequence
   deviation, freeze and sequence-gap detection), kept deliberately

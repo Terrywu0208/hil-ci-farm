@@ -1,0 +1,9 @@
+tests/host/test_flash.c:58:13: style: Variable 'buf' can be declared as const array [constVariable]
+    uint8_t buf[8] = {1, 2, 3, 4, 5, 6, 7, 8}, out[8];
+            ^
+tests/host/test_ota.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+tests/host/test_ota.c:137:30: style: Variable 'rc' is assigned a value that is never used. [unreadVariable]
+        if (rc == OTA_OK) rc = ota_core_finish(&o);
+                             ^

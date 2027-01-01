@@ -1,8 +1,22 @@
 # hil-ci-farm
 
-Simulation-first HIL CI farm for embedded firmware — Renode/QEMU targets on
+Simulation-based (SIL) CI farm for embedded firmware — Renode/QEMU targets on
 GitHub-hosted CI, automated fault injection & git-bisect localization.
-Hardware target is an interface, not yet implemented.
+A hardware target is an interface (SerialTarget), not yet implemented:
+everything here runs in simulation, and the docs say so wherever a
+number appears. (The repo keeps its original name, hil-ci-farm;
+the technique is software-in-the-loop, and the naming is corrected
+in the text rather than by renaming history.)
+
+## Metrics (measured; details in docs/metrics.md)
+
+46 unit tests (35 firmware host + 6 farm pytest + 5 Rust) and 19
+fault-injection / OTA / power-cut / bisect scenarios, each with a
+manifest in `results/`. Cloud hil-sim run #18: 105 s total wall
+(p1-boot job 76 s, p1-corrupt 86 s, renode-smoke 28 s, parallel).
+Static-analysis gate: cppcheck + clang-tidy + ASan/UBSan over the
+firmware's host-compilable units — 138 findings triaged on
+2027-01-01, 1 true minor defect (docs/static-analysis.md).
 
 ## What this is (one page, plain language)
 

@@ -1,0 +1,26 @@
+# cppcheck suppressions for the P1 host-scope gate.
+# Every entry carries its rationale; an entry without one does not
+# belong here. Triage record: docs/static-analysis.md (2027-01-01).
+#
+# unusedFunction: the gate analyzes the firmware's library units
+# without their callers (bootloader/app translation units are
+# cross-compiled and out of host scope), so every public API
+# function reads as "never used". Scope artifact, not a finding.
+unusedFunction
+# normalCheckLevelMaxBranches: cppcheck's own note that it capped
+# branch analysis at the default level; informational only.
+normalCheckLevelMaxBranches
+# KNOWN FINDING, baselined (not hidden): flash_log.c carries a
+# redundant/dead assignment — 'off' is stored and never read
+# (cppcheck redundantAssignment; clang-tidy DeadStores agrees).
+# Benign today; reported to the firmware project with the first
+# triage (2027-01-01). Remove this line when the firmware fixes
+# it; until then the gate stays green on the accepted baseline and
+# red on anything new.
+redundantAssignment:*firmware/core/flash_log.c
+# Test-scope style advisories in P1's own host tests (first triage):
+# a const-correctness suggestion and one unread return value. Both
+# are P1 test code, reported with the triage; baselined here so the
+# gate's red/green stays meaningful for production code.
+constVariable:*tests/host/test_flash.c
+unreadVariable:*tests/host/test_ota.c
