@@ -1,7 +1,11 @@
 # cppcheck suppressions for the P1 host-scope gate.
 # Every entry carries its rationale; an entry without one does not
 # belong here. Triage record: docs/static-analysis.md (2027-01-01).
-#
+# NOTE: never put a bare "#" on a line by itself in this file —
+# cppcheck 2.13 (the apt version on the hosted runners) strips the
+# hash, parses the empty remainder as a suppression, and aborts
+# with "Failed to add suppression. No id." 2.16 tolerates it.
+# (Cloud failure 2027-01-01, root-caused and fixed the same day.)
 # unusedFunction: the gate analyzes the firmware's library units
 # without their callers (bootloader/app translation units are
 # cross-compiled and out of host scope), so every public API
@@ -10,17 +14,27 @@ unusedFunction
 # normalCheckLevelMaxBranches: cppcheck's own note that it capped
 # branch analysis at the default level; informational only.
 normalCheckLevelMaxBranches
-# KNOWN FINDING, baselined (not hidden): flash_log.c carries a
-# redundant/dead assignment — 'off' is stored and never read
-# (cppcheck redundantAssignment; clang-tidy DeadStores agrees).
-# Benign today; reported to the firmware project with the first
-# triage (2027-01-01). Remove this line when the firmware fixes
-# it; until then the gate stays green on the accepted baseline and
-# red on anything new.
-redundantAssignment:*firmware/core/flash_log.c
+# CLOSED 2027-01-01: the flash_log.c redundant assignment (the
+# first triage's one true finding, reported to P1) was fixed by P1
+# in B3 (commit bc1bee9) and its baseline suppression was removed
+# here the same day; the gate now runs with no production-scope
+# baseline entries.
+# B3-new advisory (2027-01-01 gate rerun): verify_staged() in
+# ota_core.c only reads through its state pointer, so cppcheck
+# suggests const. A true-positive const-correctness nit with no
+# functional impact; P1 code, reported with the rerun and
+# baselined here like the other advisories.
+constParameterPointer:*firmware/core/ota_core.c
+# B3-new advisory (same rerun): three header byte arrays in the
+# new spi_nor driver can be const. Style only; reported, baselined.
+constVariable:*firmware/drivers/spi_nor/spi_nor.c
 # Test-scope style advisories in P1's own host tests (first triage):
 # a const-correctness suggestion and one unread return value. Both
 # are P1 test code, reported with the triage; baselined here so the
 # gate's red/green stays meaningful for production code.
 constVariable:*tests/host/test_flash.c
 unreadVariable:*tests/host/test_ota.c
+# B3-new test advisory (2027-01-01 rerun): a crc variable in the
+# signed-OTA host tests is initialized and then overwritten before
+# any read. Harmless test-code redundancy; reported, baselined.
+redundantInitialization:*tests/host/test_ota.c

@@ -10,7 +10,7 @@ in the text rather than by renaming history.)
 
 ## Metrics (measured; details in docs/metrics.md)
 
-46 unit tests (35 firmware host + 6 farm pytest + 5 Rust) and 19
+58 unit tests (47 firmware host + 6 farm pytest + 5 Rust) and 19
 fault-injection / OTA / power-cut / bisect scenarios, each with a
 manifest in `results/`. Cloud hil-sim run #18: 105 s total wall
 (p1-boot job 76 s, p1-corrupt 86 s, renode-smoke 28 s, parallel).

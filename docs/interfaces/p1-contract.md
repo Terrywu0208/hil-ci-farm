@@ -1,6 +1,23 @@
 # P1 interface contract (P3 <- drone-flight-recorder)
 
-Status: **v0.6** (P1 M4+M5, 2026-12-31; farm re-verified the same
+Status: **v0.7** (P1 B3, 2027-01-01: SPI NOR staging + Ed25519-
+signed OTA with anti-rollback; farm adaptation the same day — see
+the v0.7 note at the end). v0.7 changes, in the farm's terms:
+flash layout v2 (bootloader 64 KB; config pages moved to sectors
+2/3; slots and log unchanged); the image body starts with a
+64-byte Ed25519 signature (body[64..] is authenticated; the
+signature covers a 44-byte manifest); the bootloader verifies
+CRC + signature + the anti-rollback floor (BOOT_CONFIG gains
+min_version; BOOT_ROLLBACK gains reasons bad_signature and
+downgrade); OTA is staged through SPI NOR — transfers land in
+staging and are copied to the slot only after CRC and signature
+verify, so the wire protocol is unchanged and the signature
+travels inside the body; new waypoints WP_OTA_PRE_VERIFY,
+WP_OTA_PRE_COPY, WP_OTA_POST_COPY; OTA_VERIFY_FAIL gains reasons
+signature and downgrade; the app emits STAGE_READY (or
+STAGE_FAIL) after LOG_READY; the platform gains a Micron MT25Q
+SPI flash on SPI1. Bit-flip fixtures still fail CRC first, so
+their expected rollback reasons are unchanged. Earlier: **v0.6** (P1 M4+M5, 2026-12-31; farm re-verified the same
 day: baseline boot gate, OTA cut/clean scenarios, faults gate 6/6,
 bisect scenario C). OTA wire protocol, WP_OTA_* checkpoints (all
 progress markers now carry bytes_done/bytes_total), IMAGE_CONFIRMED
@@ -94,3 +111,24 @@ What P1 provides (v0.3 delivery status, item by item):
   HEALTH FAULT line is its expected verdict. P3 wired both modes
   (inject/freeze_probe.py): freeze PASS (fault fired), healthy PASS
   (varied every ~2 s, no fault).
+
+## v0.7 verification (P3, 2027-01-01)
+
+Adapted the day the contract landed. Boot gate PASS with
+STAGE_READY in the expected sequence; mid-transfer power cut
+PASS against the staging design (internal flash untouched
+before verify, old image boots); session fault cases 4/4 PASS
+(freeze / absent / stall / erase-cut). The static gate re-ran
+green on the B3 tree under both cppcheck 2.13 and 2.16 (the
+rerun also closed the farm's one earlier firmware finding —
+P1 deleted the flash_log.c dead assignment — and baselined
+three new style advisories in the B3 code, reported with the
+rerun). One finding stands: the verify path itself does not
+complete in this sandbox under any harness, P1's own ota.robot
+included — the OTA task enters verify and never returns while
+the rest of the system runs normally. Full evidence in
+docs/fault-injection.md (v0.7 record). The farm's verify-path
+cases (clean confirm, bad CRC, bad signature) are implemented
+on the Robot harness (inject/robot_ota/) and go green when the
+path completes; a downgrade case queues behind the same fix,
+since it needs a completed first OTA.

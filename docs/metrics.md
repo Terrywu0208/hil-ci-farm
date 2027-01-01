@@ -9,7 +9,7 @@ the stated runner.
 
 | Layer | Count | What |
 |---|---|---|
-| Firmware host unit tests (P1) | 35 | Unity suite via `make test-host`; also the ASan/UBSan run (35/35, 0 reports) |
+| Firmware host unit tests (P1) | 47 | Unity suite via `make test-host`; also the ASan/UBSan run (47/47, 0 reports). 35 at contract v0.6; B3's signed-OTA and SPI-NOR tests brought it to 47 |
 | Farm unit tests (pytest) | 6 | report converter ×2, quarantine ×3, P1 boot integration ×1 (env-gated) |
 | Rust tool tests (cargo) | 5 | uart-anomaly unit tests; clippy 0 warnings |
 | Fault-injection cases | 6 | freeze, absent, stall, log-commit cut, OTA bad-CRC, OTA erase cut |
@@ -20,7 +20,7 @@ the stated runner.
 | Boot gates | 2 targets | P1 Renode boot (8 markers); P2 QEMU chain (4 stages to BOOT_OK) |
 | Static-analysis gate | 4 stages | cppcheck ×2 scopes, clang-tidy, ASan/UBSan (docs/static-analysis.md) |
 
-Unit-test total: **46**. Scenario/case layer: **19** distinct
+Unit-test total: **58**. Scenario/case layer: **19** distinct
 scenarios above, each with its own manifest in `results/`.
 
 ## Suite runtimes
@@ -52,3 +52,16 @@ their run directories (logs, meta, JUnit) as artifacts with
 `if: always()`. The farm's own pytest suite emits JUnit in CI via
 ci-hosted (test_report) and locally with `--junitxml`
 (see results/metrics-2027-01-01/).
+
+## v0.7 addendum (2027-01-01)
+
+P1's B3 release (contract v0.7) changed the counts above: host
+tests 35 → 47, unit total 46 → 58. The OTA scenario family was
+restructured around staging + signing: the mid-transfer cut and
+the four session fault cases pass on v0.7; the three verify-path
+cases (clean confirm, bad CRC, bad signature) are implemented on
+the Robot harness but currently blocked by a platform finding
+handed to P1 (the verify path does not complete in this sandbox
+under any harness, P1's own suite included — full evidence in
+docs/fault-injection.md). They are counted as implemented, not
+as passing.

@@ -1,6 +1,21 @@
 # Signed-OTA adaptation — readiness note (waiting on P1's contract)
 
-Status (checked 2027-01-01): P1's published interface contract is
+Status (updated 2027-01-01, end of day): ADAPTED. P1 published
+contract **v0.7** (B3, commit bc1bee9) and the farm adapted the
+same day: STAGE_READY joined the boot gate (PASS), the transfer
+cut passes against staging, the session fault cases pass 4/4,
+the static gate re-ran green on the new tree, and the
+verify-path cases (clean / bad CRC / bad signature) are
+implemented on the Robot harness in inject/robot_ota/. One
+finding came out of it: the v0.7 verify path does not complete
+in this sandbox under any harness — P1's own ota.robot stalls
+at the same point — handed to P1 with full evidence (see
+docs/fault-injection.md, v0.7 record). The downgrade case was
+not attempted: it needs a completed first OTA, so it queues
+behind the same finding. What follows is the original
+readiness note, kept for the record.
+
+Original status (checked 2027-01-01): P1's published interface contract is
 still **v0.6** (CRC32-only integrity; the farm's OTA scenarios are
 built and green against it). P1's local tree shows work in
 progress toward signed images (a public-key header exists), but

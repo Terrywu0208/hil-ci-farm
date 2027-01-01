@@ -113,3 +113,45 @@ the fix — it now parses slots.)
   0 -> 5 -> 28 -> 51 -> 72 -> 94 -> 116 -> 139 -> 163, monotonic,
   no BOOT_RECOVERY_UART; erase_count stayed 0 (the log sector does
   not recycle at this volume yet).
+
+## Measured record (P1 v0.7, 2027-01-01) — signed OTA adaptation
+
+Contract v0.7 (P1 B3) made OTA staged and signed. Farm results:
+
+- Baseline boot gate: PASS with STAGE_READY added to the expected
+  sequence (results/p1-run-2027-01-01-v07).
+- Power cut during the staging transfer (WP_OTA_PROGRAM_50):
+  PASS — the device rebooted on the old slot and reached the
+  sample loop; internal flash is untouched before verification
+  by design, and the run proves it (results/p1-ota-cut-2027-01-01-v07c,
+  cut session).
+- Verify-path cases (clean confirm, bad-CRC, bad-signature) run
+  on the Robot/terminal-tester harness (inject/robot_ota/), for
+  the reason below.
+
+**Finding (for P1): the v0.7 verify path does not complete in
+this sandbox under any harness tried.** A completed transfer
+reaches WP_OTA_PRE_VERIFY and the OTA task then never returns:
+no OTA_VERIFY_OK / FAIL / OTA_ERROR within 600+ virtual seconds,
+while the rest of the system keeps logging normally. This was
+reproduced with the farm's session harness in three driving
+styles (pause/RunFor-paced, free-running, ACK-gated), with the
+farm's Robot suite on the terminal tester, and — the decisive
+cross-check — with **P1's own tests/renode/ota.robot**, whose
+happy-path case failed after 892 s in this environment
+(renode-test run log, 2027-01-01; an XML fragment suggesting a
+pass was traced to a 7 ms retry artifact and is not a real
+completion). Host-side verify passes (P1 host suite 47/47), so
+the suspect is the one path host tests cannot exercise: the SPI
+NOR staging readback against Renode's MT25Q model — the console
+log shows the flash model desyncing at least once
+("Transmission finished in the unexpected state:
+RecognizeOperation"). Every device-side loop on the path is
+bounded in the source (staged-read loop, SPI poll timeouts), so
+the block is below the firmware's own logic, in the model or
+the bus wiring. The farm's verify-path cases (clean confirm,
+bad CRC, bad signature) are implemented on the Robot harness
+(inject/robot_ota/) and stand ready; they go green when the
+verify path completes here. The session harness keeps every
+case that does not traverse verify (transfer cut, sensor
+faults, boot gates, log power cuts).

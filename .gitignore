@@ -2,3 +2,4 @@ target/
 __pycache__/
 *.pyc
 .pytest_cache/
+results/p1-ota-cut-2027-01-01-v07c/console-clean.log

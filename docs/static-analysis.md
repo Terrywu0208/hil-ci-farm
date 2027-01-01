@@ -66,6 +66,38 @@ pretending otherwise would inflate the finding counts with noise.
   test_ota.c dead store — the same line clang-tidy found).
   Kept visible as warnings; none gate.
 
+## Rerun against P1 B3 / contract v0.7 (2027-01-01)
+
+The gate was re-run when P1 landed B3 (signed OTA, commit
+bc1bee9). Four things changed:
+
+- **The cloud caught a real format bug first.** The hosted
+  ci-hosted job runs apt's cppcheck 2.13.0, and it aborted with
+  `Failed to add suppression. No id.` — root cause: a bare `#`
+  line in the suppressions file. 2.13 strips the hash and parses
+  the empty remainder as a suppression; 2.16 tolerates it.
+  Reproduced locally with a from-source 2.13.0 build, fixed by
+  removing the bare-`#` line, and the file now carries a warning
+  comment. The gate was then verified green under **both**
+  cppcheck 2.13.0 and 2.16.0.
+- **The first finding is closed.** P1 deleted the flash_log.c
+  dead assignment; its baseline suppression was removed and the
+  gate stays green — the baseline mechanism working as designed.
+  (P1 also zero-initialized the `seqs[]` arrays behind the
+  test_flash.c analyzer note.)
+- **Scope is now derived, not copied.** B3 changed the analyzed
+  set (CORE_SRC gained sha256.c and image_auth.c; the host build
+  gained the spi_nor driver and ed25519 include paths). The gate
+  now expands `HOST_TEST_SRC` through make itself and reads the
+  include flags from the host compile recipe, after a hand-kept
+  list was caught silently analyzing a stale subset.
+- **Three B3-new advisories baselined** (all const/redundancy
+  style, verified by reading the code): a const-parameter
+  suggestion in ota_core.c's verify path, const-array
+  suggestions in spi_nor.c, and a redundant initialization in
+  test_ota.c. Reported to P1 with this rerun. The host suite is
+  now 47 tests; ASan/UBSan still report nothing.
+
 ## Gate policy
 
 `static-analysis/run_gate.sh` exits non-zero on: any cppcheck

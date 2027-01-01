@@ -22,6 +22,10 @@ EXPECTED_MARKERS = [
     "APP_START", "SENSOR_PROBE_OK",
     # v0.5 (P1 M3): LOG_READY (flash_log scan done) precedes RTOS_START.
     "LOG_READY",
+    # v0.7 (P1 B3): STAGE_READY (SPI NOR staging probed) is emitted
+    # after LOG_READY; STAGE_FAIL instead would mean the staging
+    # area is unusable and OTA cannot be offered.
+    "STAGE_READY",
     # v0.4 (P1 M2): RTOS_START is printed just before the scheduler
     # starts; SAMPLE_LOOP_START is printed by a task afterwards, so
     # the observed order is RTOS_START -> SAMPLE_LOOP_START

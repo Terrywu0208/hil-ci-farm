@@ -23,8 +23,27 @@ P1=${P1_REPO:?set P1_REPO to the drone-flight-recorder checkout}
 GATE_DIR=$(cd "$(dirname "$0")" && pwd)   # resolve before cd, or the
                                           # suppressions path breaks
 cd "$P1"
-INC="-Itests/host/unity -Ifirmware/include -Ifirmware/core -Ifirmware/drivers/bme280 -Ifirmware/drivers/flash_if"
-CORE="firmware/core/ring_buffer.c firmware/core/crc.c firmware/core/record.c firmware/core/health.c firmware/core/jitter.c firmware/core/flash_log.c firmware/core/boot_config.c firmware/core/ota_core.c firmware/drivers/bme280/bme280.c firmware/drivers/flash_if/flash_if.c"
+# Scope and include paths are DERIVED from P1's Makefile, never
+# hand-copied: B3 changed both (CORE_SRC gained sha256.c and
+# image_auth.c; the host build gained spi_nor and ed25519 include
+# dirs and sources) and a hand-maintained copy silently analyzed
+# a stale subset — scope drift is exactly what a gate must not do.
+# Production scope = every HOST_TEST_SRC entry that is neither a
+# test file nor vendored third-party code.
+# Ask make itself to expand HOST_TEST_SRC (the raw text references
+# $(CORE_SRC) / $(ED25519_SRC); only make's expansion is truthful).
+HOST_SRC=$(make -s --eval='__gate_print: ; @echo $(HOST_TEST_SRC)' __gate_print)
+CORE=""
+for f in $HOST_SRC; do
+  case "$f" in
+    tests/host/*|firmware/third_party/*) ;;
+    *) CORE="$CORE $f" ;;
+  esac
+done
+# Include flags from the host_tests compile recipe itself (the
+# rule's prerequisite line also mentions HOST_TEST_SRC but carries
+# no flags — matching it silently emptied INC once).
+INC=$(grep -m1 'HOSTCC.*HOST_TEST_SRC' Makefile | grep -o '\-I[^ ]*' | tr '\n' ' ')
 
 echo "== cppcheck (production scope) =="
 cppcheck --enable=warning,style,performance,portability --inconclusive \

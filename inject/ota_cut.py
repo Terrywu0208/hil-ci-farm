@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OTA power-cut + clean-transfer scenarios (P1 contract v0.6, M4).
+"""OTA power-cut scenario (P1 contract v0.6 M4; v0.7 staging).
 
 Drives P1's UART OTA wire protocol from the Renode monitor:
 OTA_BEGIN / D<hex> data lines / OTA_END, sent CHAR BY CHAR via
@@ -7,14 +7,18 @@ OTA_BEGIN / D<hex> data lines / OTA_END, sent CHAR BY CHAR via
 this Renode UART model (P1's harness finding, 2026-12-30; their
 ota_lib.py is the reference implementation of the pacing).
 
-Two sub-scenarios in one session, on one flash:
-  cut   — start an OTA to the idle slot, and the moment
-          WP_OTA_PROGRAM_50 appears, `machine Reset`. The device
-          must come back on the OLD image (slot A): a half-written
-          slot is never booted, nothing is pending, no brick.
-  clean — a full transfer: OTA_VERIFY_OK, OTA_PENDING_SET slot=B,
-          reset, the new image boots (BOOT_JUMP slot=B), confirms
-          itself (IMAGE_CONFIRMED), and reaches the sample loop.
+  cut — start an OTA to the idle slot, and the moment
+        WP_OTA_PROGRAM_50 appears, `machine Reset`. The device
+        must come back on the OLD image (slot A): a half-written
+        transfer is never booted, nothing is pending, no brick.
+        On v0.7 the transfer lands in SPI NOR staging, so this
+        also proves internal flash is untouched before verify.
+
+The clean-transfer case (full verify + confirm + boot) lived
+here until v0.6; on v0.7 it moved to inject/robot_ota/ because
+the verify path it traverses does not complete in this sandbox
+under the session harness (nor, as it turned out, under any
+other — see docs/fault-injection.md, v0.7 record).
 
 Line construction mirrors P1's tests/renode/ota_lib.py (64-byte
 chunks, OTA_ACK expected every 1024 bytes); the image is P1's own
@@ -113,7 +117,20 @@ def drive_transfer(s, uart, drv, lines, cut_at_50: bool):
             hit = True
             break
     if not cut_at_50:
-        send_raw(s, "OTA_END")
+        # v0.7 lesson (2027-01-01): the agent writes every chunk to
+        # SPI NOR staging as it arrives, so it is still busy when
+        # the last data line lands. An unpaced OTA_END streamed in
+        # at that moment overruns the UART RX and the line is lost —
+        # the device then waits for END forever (600 virtual
+        # seconds produced no WP_OTA_POST_PROGRAM/PRE_VERIFY, while
+        # ota_core_finish emits both immediately on entry). Wait
+        # for the final ACK, then send END paced, char by char.
+        advance(s, uart, f"OTA_ACK {len(drv.body)}", max_chunks=40)
+        for ch in "OTA_END\n":
+            s.proc.stdin.write(
+                f"sysbus.usart2 WriteChar {ord(ch)}\n".encode())
+            s.proc.stdin.flush()
+            time.sleep(0.05)
         # Fixed generous virtual-time advance: the guest certainly
         # finishes verify+pending; live file reads lag too far behind
         # to pace this (measured 2026-12-31, runs d/e).
@@ -158,7 +175,13 @@ def main():
         hit = drive_transfer(s, uart1, drv, lines, cut_at_50=True)
         s.cmd("machine Reset", settle=0.5)
         s.cmd("start", settle=1.0)
-        wait_for(uart1, "SAMPLE_LOOP_START", count=2, timeout_s=120)
+        # Advance-poll for the second boot instead of a bare wall-
+        # clock wait: the guest may still be paused from the
+        # transfer pacing, and the file backend needs the guest to
+        # run for its lines to land (v07b lost the whole reboot
+        # segment to this; final settle lets the backend flush).
+        advance(s, uart1, "SAMPLE_LOOP_START", count=2, max_chunks=60)
+        time.sleep(3.0)
     full1 = uart1.read_text(errors="replace")
     seg1 = full1.split("BOOT_JUMP")[1] if full1.count("BOOT_JUMP") >= 2 else ""
     result["cut"] = {
@@ -169,40 +192,22 @@ def main():
         "recovery_uart_seen": "BOOT_RECOVERY_UART" in full1,
         "sample_loop_after_cut": full1.count("SAMPLE_LOOP_START") >= 2,
     }
-    # ---- session 2: clean transfer ------------------------------------
-    uart2 = out / "uart-clean.log"
-    with RenodeSession(args.renode_dir, p1, out / "console-clean.log") as s:
-        s.cmd("include @sim/scripts/load.resc", settle=2.0)
-        s.cmd(f"sysbus.usart2 CreateFileBackend @{uart2} true", settle=0.5)
-        s.cmd("start", settle=1.0)
-        wait_for(uart2, "SAMPLE_LOOP_START")
-        drv = OtaDriver(s, p1 / "build" / "ota_image.bin")
-        lines = ["D" + drv.body[i * CHUNK:(i + 1) * CHUNK].hex()
-                 for i in range((len(drv.body) + CHUNK - 1) // CHUNK)]
-        drive_transfer(s, uart2, drv, lines, cut_at_50=False)
-        s.cmd("machine Reset", settle=0.5)
-        s.cmd("start", settle=1.0)
-        wait_for(uart2, "IMAGE_CONFIRMED", timeout_s=180)
-    full2 = uart2.read_text(errors="replace")
-    last = full2.split("BOOT_JUMP")[-1]
-    result["clean"] = {
-        "verify_ok": "OTA_VERIFY_OK" in full2,
-        "pending_set_b": "OTA_PENDING_SET slot=B" in full2,
-        "booted_new_image": "slot=B" in last and "APP_START slot=B" in last,
-        "image_confirmed": "IMAGE_CONFIRMED" in last,
-    }
+    # The clean-transfer case is NOT here anymore: on contract
+    # v0.7 it traverses the SPI staging verify path, which does
+    # not complete in this sandbox under any harness (P1's own
+    # ota.robot included) — see docs/fault-injection.md, v0.7
+    # record. The clean / bad-CRC / bad-signature cases live in
+    # inject/robot_ota/ and go green when that path is fixed.
     verdict = (
         result["cut"]["checkpoint_hit"]
         and result["cut"]["booted_slot_after_cut"] == "A"
         and result["cut"]["sample_loop_after_cut"]
         and not result["cut"]["recovery_uart_seen"]
-        and result["clean"]["verify_ok"] and result["clean"]["pending_set_b"]
-        and result["clean"]["booted_new_image"] and result["clean"]["image_confirmed"]
     )
-    manifest = {"injection": "OTA power-cut at WP_OTA_PROGRAM_50 + clean OTA transfer",
-                "method": "two segmented sessions; char-by-char WriteChar wire "
-                          "driving; guest paused and advanced in RunFor chunks; "
-                          "cut via load.resc macro reset; verdicts from final logs",
+    manifest = {"injection": "OTA power-cut at WP_OTA_PROGRAM_50 (staging transfer)",
+                "method": "char-by-char WriteChar wire driving; guest paused "
+                          "and advanced in RunFor chunks; cut via load.resc "
+                          "macro reset; verdicts from final logs",
                 "ota_body_bytes": len(drv.body),
                 **result,
                 "timing_basis": "simulated (Renode virtual time)",

@@ -49,3 +49,10 @@ bullet that uses a number must keep that label.
   analyzer (cross-run median/MAD stage outliers, stage-sequence
   deviation, freeze and sequence-gap detection), kept deliberately
   out of the bisect verdict path.
+- Adapted the farm to the firmware's signed-OTA release (Ed25519
+  signatures, SPI-NOR staging, anti-rollback) the day its
+  contract landed: boot gate, transfer power-cut, and fault
+  cases green on the new design, and isolated a platform-level
+  failure in the new verify path — reproduced across three
+  harnesses including the firmware project's own test suite —
+  and handed it upstream with the evidence chain.

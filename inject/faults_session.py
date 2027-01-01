@@ -19,8 +19,14 @@ gate, so each Robot case is mirrored here 1:1:
   Reset At Log Commit Keeps Committed Records  (covered by
                                                 inject/power_cut.py —
                                                 referenced, not rerun)
-  Ota With Bad Crc Is Rejected                 case badcrc
   Reset During Ota Erase Keeps Old Image       case erasecut
+
+  The OTA verify-path cases (clean confirm, bad CRC, and the
+  v0.7 bad-signature case) are NOT here: they live in
+  inject/robot_ota/ on the Robot/terminal-tester harness,
+  because the session harness's WriteChar transport cannot
+  complete the SPI staging verify path (see
+  docs/fault-injection.md, v0.7 record).
 
 Assertions are the Robot cases' own Wait-For-Line conditions.
 """
@@ -31,14 +37,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from targets.renode.session import RenodeSession
 from inject.ota_cut import OtaDriver, wait_for
 
-CASES = ["freeze", "absent", "stall", "badcrc", "erasecut"]
+CASES = ["freeze", "absent", "stall", "erasecut"]
 
 
 def boot(s: RenodeSession, uart: Path, p1: Path, image: str = "flash_image.bin",
          platform: str = "platforms/boards/f7_bme280.repl"):
     """Manual load for cases that need no mid-run reset (absent, stall).
 
-    Cases that DO reset mid-run (badcrc, erasecut, freeze does not)
+    Cases that DO reset mid-run (erasecut; freeze does not)
     must enter via boot_resc instead: in this Renode build a bare
     `machine Reset` halts the CPU unless P1's load.resc reset macro
     is registered (contract v0.5 finding)."""
@@ -87,23 +93,6 @@ def case_stall(s, uart, p1):
     return False
 
 
-def case_badcrc(s, uart, p1):
-    boot_resc(s, uart, p1)
-    wait_for(uart, "SAMPLE_LOOP_START", timeout_s=120)
-    drv = OtaDriver(s, p1 / "build" / "ota_image.bin")
-    drv.send_line(f"OTA_BEGIN {len(drv.body)} {drv.crc ^ 0xFF:08x} {drv.version}",
-                  settle_per_line=0.8)
-    wait_for(uart, "OTA_BEGIN slot=B", timeout_s=60)
-    drv.send_data_until(uart, None)
-    drv.send_line("OTA_END", settle_per_line=1.5)
-    text = wait_for(uart, "OTA_VERIFY_FAIL reason=crc", timeout_s=120)
-    if "OTA_VERIFY_FAIL reason=crc" not in text:
-        return False
-    s.cmd("pause", settle=0.3)
-    s.cmd("machine Reset", settle=0.5)
-    s.cmd("start", settle=1.0)
-    text = wait_for(uart, "BOOT_JUMP slot=A", count=2, timeout_s=120)
-    return text.count("BOOT_JUMP slot=A") >= 2
 
 
 def case_erasecut(s, uart, p1):
@@ -122,7 +111,7 @@ def case_erasecut(s, uart, p1):
 
 
 RUNNERS = {"freeze": case_freeze, "absent": case_absent, "stall": case_stall,
-           "badcrc": case_badcrc, "erasecut": case_erasecut}
+           "erasecut": case_erasecut}
 
 # Verdicts are computed from the case's FINAL uart.log after the
 # session closes, never from live polls: in interactive sessions the
@@ -139,8 +128,6 @@ FINAL_CHECKS = {
     "absent": lambda t: ("SENSOR_PROBE_FAIL" in t and "RTOS_START" in t
                          and "SAMPLE_LOOP_START" in t),
     "stall": lambda t: re.search(r"STATS .*drops=[1-9]", t) is not None,
-    "badcrc": lambda t: ("OTA_VERIFY_FAIL reason=crc" in t
-                         and t.count("BOOT_JUMP slot=A") >= 2),
     "erasecut": lambda t: ("WP_OTA_PRE_ERASE" in t
                            and t.count("BOOT_JUMP slot=A") >= 2
                            and "APP_START slot=A" in t),

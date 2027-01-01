@@ -1,4 +1,16 @@
-# Workflow changes waiting for the paste route
+# Workflow changes — LANDED 2027-01-01 (kept for the record)
+
+Both changes below were applied on 2027-01-01 (via the web UI
+and, once it opened, the token channel with Workflows
+permission), and the repo description was switched to the SIL
+wording at the same time. The first cloud run of the new
+static-analysis job immediately earned its keep: it failed on
+a cppcheck 2.13 suppressions-format bug that the local 2.16
+toolchain had tolerated (bare `#` comment line — root-caused
+and fixed the same day; see docs/static-analysis.md). Nothing
+in this file is still waiting.
+
+Original text:
 
 The GitHub App that pushes this repo lacks Workflows permission,
 so `.github/workflows/*` changes land by pasting in the web UI
