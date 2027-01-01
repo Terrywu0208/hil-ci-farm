@@ -68,7 +68,35 @@ clang-tidy -checks='bugprone-*,cert-*,clang-analyzer-*,-cert-err58-cpp,-clang-an
   $CORE -- -std=c11 $INC -DFLASH_IF_HOST
 
 echo "== ASan/UBSan host suite =="
-make test-host HOSTCC="gcc -fsanitize=address,undefined -fno-sanitize-recover=all"
-make test-host   # restore the normal binary
+# Isolated BUILD dir: this stage MUST NOT reuse P1's build/
+# binary. With a shared dir, make's freshness check can skip the
+# rebuild entirely when build/host_tests is newer than the
+# sources, and the "sanitizer run" silently executes a stale
+# non-sanitizer binary (this hole hid a real UBSan report until
+# the cloud's fresh checkout exposed it, 2027-01-01). The
+# normal binary is untouched, so no restore step is needed.
+#
+# UBSan runs in recover mode and the gate filters the reports:
+# exactly one is allowlisted — "left shift of negative value"
+# inside the vendored Ed25519 (third_party/ed25519/ge.c), a
+# by-the-letter UB in a well-known third-party idiom, reported
+# to P1 on 2027-01-01. (UBSan's own suppressions file cannot
+# express this: it matches whole binary modules, not files.)
+# ASan stays fully fatal; any other UBSan report fails here.
+SAN_LOG="$GATE_DIR/.sanitizer-run.log"
+make test-host BUILD=build-san \
+  HOSTCC="gcc -fsanitize=address,undefined -fsanitize-recover=undefined" \
+  > "$SAN_LOG" 2>&1 || { tail -20 "$SAN_LOG"; exit 1; }
+rm -rf "$P1/build-san"
+grep "runtime error" "$SAN_LOG" \
+  | grep -v "third_party/ed25519/ge.c.*left shift of negative value" \
+  > "$GATE_DIR/.ubsan-unexpected.log" || true
+if [ -s "$GATE_DIR/.ubsan-unexpected.log" ]; then
+  echo "unexpected UBSan reports:"; cat "$GATE_DIR/.ubsan-unexpected.log"
+  exit 1
+fi
+awk '/HOST_TESTS total=/ { ok = ($3 == "failures=0" && $2 != "total=0") } END { exit !ok }' \
+  "$SAN_LOG" || { echo "host suite did not complete cleanly under sanitizers"; exit 1; }
+rm -f "$SAN_LOG" "$GATE_DIR/.ubsan-unexpected.log"
 
 echo "STATIC GATE: PASS"

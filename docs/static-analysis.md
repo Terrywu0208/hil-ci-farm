@@ -107,3 +107,36 @@ sanitizer report. Everything else prints and is counted. A gate
 that is permanently red over baselined findings would be ignored
 within a week; a gate that hides them would be lying. This one
 documents them and goes red on anything new.
+
+## Correction and second rerun (2027-01-01, evening)
+
+The first cloud run of this gate after the 2.13 fix still
+failed, and chasing it found two more things — one of them
+ours.
+
+**Farm defect (fixed): the sanitizer stage could silently test
+a stale binary.** The stage ran `make test-host` in P1's own
+build directory; when `build/host_tests` was newer than the
+sources, make skipped the rebuild and the "sanitizer run"
+executed whatever binary was already there. The cloud's fresh
+checkout was the first environment guaranteed to rebuild — and
+it failed. The stage now builds in an isolated `BUILD=build-san`
+directory and removes it afterwards. Honest consequence: the
+B1-era "ASan/UBSan 35/35, zero reports" record may itself have
+run on a stale binary and cannot be retro-verified; treat the
+v0.6 sanitizer claim as unverified. The cppcheck and clang-tidy
+stages were never affected (they analyse sources directly).
+
+**P1 finding (the failure the cloud actually hit):** with a
+real sanitizer build, the host suite aborts on a UBSan report
+in the vendored Ed25519 — `third_party/ed25519/ge.c:359`,
+"left shift of negative value". It fires on the B3 tree and on
+P1's current head alike, whenever the suite is genuinely built
+with `-fsanitize=undefined`. Benign on gcc/clang in practice,
+UB by the letter, third-party code. The gate now runs UBSan in
+recover mode and fails on ANY report except that exact one
+(file + check), which is allowlisted and reported here; ASan
+stays fully fatal. P1's options: patch the vendored shift to
+unsigned, or scope their own sanitizer runs the same way.
+With the forced rebuild and the filter, the gate is green on
+both the B3 tree and P1's current head (9584ed4).
