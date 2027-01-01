@@ -24,3 +24,17 @@ jobs:
         run: python3 bisect/run_demo.py --repeats 3
       - name: Bisect demo, script B (skip path)
         run: python3 bisect/run_demo_b.py --repeats 3
+  static-analysis:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Clone the firmware under test (P1)
+        run: git clone --depth 1 https://github.com/Terrywu0208/drone-flight-recorder p1
+      - name: Install analyzers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cppcheck clang-tidy gcc-arm-none-eabi
+      - name: Run the static gate
+        env:
+          P1_REPO: ${{ github.workspace }}/p1
+        run: sh static-analysis/run_gate.sh
