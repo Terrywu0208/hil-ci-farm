@@ -1,0 +1,12 @@
+[STAGE] BOOT_START build=dev
+[STAGE] BOOT_CONFIG gen=1 active=A pending=none boot_count=0 min_version=0
+[STAGE] BOOT_JUMP slot=A
+[STAGE] APP_START slot=| version=0.1.0
+[STAGE] SENSOR_PROBE_OK id=0x60
+[STAGE] LOG_READY gen=1 recovered=0 erase_count=0
+[STAGE] STAGE_READY jedec=20bb14 capacity=1048576
+[STAGE] RTOS_START tasks=5 tick_hz=1000
+[STAGE] SAMPLE_LOOP_START rate_hz=50
+STATS uptime_ms=1081 samples=50 drops=0 records=0 log_bytes=0 jitter_us_p50=0 jitter_us_p99=76663 jitter_us_max=76663 stack_sensor=460 stack_logger=475 stack_health=357 stack_telemetry=489 heap_free=85936
+STATS uptime_ms=2081 samples=100 drops=0 records=0 log_bytes=0 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76663 stack_sensor=460 stack_logger=475 stack_health=357 stack_telemetry=489 heap_free=85936
+STATS uptime_ms=3081 samples=102 drops=48 records=0 log_bytes=0 jitter_us_p50=0 jitter_us_p99=1 jitter_us_max=76663 stack_sensor=460 stack_logger=475 stack_health=357 stack_telemetry=489 heap_free=85936

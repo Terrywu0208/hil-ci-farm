@@ -1,0 +1,27 @@
+{
+  "gate": "faults, session edition (mirrors P1 faults.robot cases)",
+  "cases": [
+    {
+      "case": "freeze",
+      "verdict": "PASS"
+    },
+    {
+      "case": "absent",
+      "verdict": "PASS"
+    },
+    {
+      "case": "stall",
+      "verdict": "PASS"
+    },
+    {
+      "case": "erasecut",
+      "verdict": "PASS"
+    }
+  ],
+  "findings": [
+    "absent case: firmware reports SENSOR_PROBE_FAIL reason=bus on the CPU-only platform; P1's faults.robot documents reason=nack. Behavior (fail + degraded boot) is correct; the reason string differs from the documented expectation."
+  ],
+  "log_commit_case": "covered by inject/power_cut.py runs (results/p1-powercut-2026-12-30b, soak)",
+  "timing_basis": "simulated (Renode virtual time)",
+  "verdict": "PASS"
+}

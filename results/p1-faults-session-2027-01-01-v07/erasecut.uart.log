@@ -1,0 +1,88 @@
+[STAGE] BOOT_START build=dev
+[STAGE] BOOT_CONFIG gen=1 active=A pending=none boot_count=0 min_version=0
+[STAGE] BOOT_JUMP slot=A
+[STAGE] APP_START slot=A version=0.1.0
+[STAGE] SENSOR_PROBE_OK id=0x60
+[STAGE] LOG_READY gen=1 recovered=0 erase_count=0
+[STAGE] STAGE_READY jedec=20bb14 capacity=1048576
+[STAGE] RTOS_START tasks=5 tick_hz=1000
+[STAGE] SAMPLE_LOOP_START rate_hz=50
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=8 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=32 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=32 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=56 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=56 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=80 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=80 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=104 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=104 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=128 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=128 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=152 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=152 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=176 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=176 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=200 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=200 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=224 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=224 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=248 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=248 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=272 bytes_total=262144
+[PROGRESS] WP_OTA_PRE_ERASE bytes_done=0 bytes_total=1356
+[STAGE] OTA_BEGIN slot=B size=1356
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=272 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=296 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=296 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=320 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=320 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=344 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=344 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=368 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=368 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=392 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=392 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=416 bytes_total=262144
+[STAGE] BOOT_START build=dev
+[STAGE] BOOT_CONFIG gen=1 active=A pending=none boot_count=0 min_version=0
+[STAGE] BOOT_JUMP slot=A
+[STAGE] APP_START slot=A version=0.1.0
+[STAGE] SENSOR_PROBE_OK id=0x60
+[STAGE] LOG_READY gen=1 recovered=17 erase_count=0
+[STAGE] STAGE_READY jedec=20bb14 capacity=1048576
+[STAGE] RTOS_START tasks=5 tick_hz=1000
+[STAGE] SAMPLE_LOOP_START rate_hz=50
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=416 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=440 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=440 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=464 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=464 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=488 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=488 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=512 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=512 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=536 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=536 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=560 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=560 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=584 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=584 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=608 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=608 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=632 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=632 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=656 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=656 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=680 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=680 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=704 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=704 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=728 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=728 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=752 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=752 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=776 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=776 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=800 bytes_total=262144
+[PROGRESS] WP_LOG_PRE_COMMIT bytes_done=800 bytes_total=262144
+[PROGRESS] WP_LOG_POST_COMMIT bytes_done=824 bytes_total=262144

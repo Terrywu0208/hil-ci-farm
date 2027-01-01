@@ -1,0 +1,17 @@
+{
+  "gate": "faults, session edition (mirrors P1 faults.robot cases)",
+  "cases": [
+    {
+      "case": "badcrc",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "badsig",
+      "verdict": "FAIL"
+    }
+  ],
+  "findings": [],
+  "log_commit_case": "covered by inject/power_cut.py runs (results/p1-powercut-2026-12-30b, soak)",
+  "timing_basis": "simulated (Renode virtual time)",
+  "verdict": "FAIL"
+}
