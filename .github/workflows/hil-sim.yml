@@ -164,5 +164,5 @@ jobs:
       - name: Report (always, even on failure)
         if: always()
         run: |
-          echo "## HIL regression" >> "$GITHUB_STEP_SUMMARY"
+          echo "## SIL regression" >> "$GITHUB_STEP_SUMMARY"
           echo "Simulation steps land with the P1 MVP; bisect demo runs in ci-hosted." >> "$GITHUB_STEP_SUMMARY"
